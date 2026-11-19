@@ -12,7 +12,7 @@
   - データ型（文字列、数値、リスト）
   - 変数
   - 制御構造（逐次・分岐・反復）
-  - 変数スコープ
+  - エラーの読み方
 
 - **第2章: 演習問題**
   - 100の鍛：プログラムを書く能力を鍛える問題
@@ -29,8 +29,10 @@
 
 ### 必要なもの
 
-- Python 3.9以上
+- Python 3.12以上
 - uv
+- Node.js（Jupyter Book 2 が使う）
+- pandoc（EPUBを作る場合）
 
 ### セットアップ
 
@@ -43,15 +45,18 @@ uv sync
 HTML形式でビルド：
 
 ```bash
-uv run jupyter-book build book
+(cd book && uv run jupyter book build --html --strict)
 ```
 
 ビルドされたHTMLは `book/_build/html/` に生成されます。
 
 ### EPUB形式のビルド
 
+Jupyter Book 2（mystmd）はEPUBを直接出力できないため、ビルド済みのHTMLから本文を取り出して[pandoc](https://pandoc.org/)でepub3に変換します。
+先にHTMLをビルドしてから実行してください。
+
 ```bash
-uv run sphinx-build book book/_build/epub -b epub
+uv run python src/build_epub.py   # 出力: book/exports/book.epub
 ```
 
 ### Kindle用カバー画像の生成
@@ -62,7 +67,7 @@ magick book/cover.png -resize 1600x2560 cover_kindle.jpg
 
 ## GitHub Pages
 
-このプロジェクトは、`main`ブランチの`book/**`に変更があると、自動的にGitHub Pagesにデプロイされます。
+このプロジェクトは、`main`ブランチの`book/**`・`pyproject.toml`・ワークフローに変更があると、自動的にGitHub Pagesにデプロイされます（`BASE_URL=/beginners-py`）。
 
 ## ライセンス
 
