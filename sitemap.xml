@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://pre.render/sitemap_style.xsl" ?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>http://pre.render</loc>
+  </url>
+  <url>
+    <loc>http://pre.render/chapter01/intro</loc>
+  </url>
+  <url>
+    <loc>http://pre.render/chapter01/data</loc>
+  </url>
+  <url>
+    <loc>http://pre.render/chapter01/flow</loc>
+  </url>
+  <url>
+    <loc>http://pre.render/chapter02/intro</loc>
+  </url>
+  <url>
+    <loc>http://pre.render/chapter02/writing</loc>
+  </url>
+  <url>
+    <loc>http://pre.render/chapter02/reading</loc>
+  </url>
+  <url>
+    <loc>http://pre.render/chapter02/question</loc>
+  </url>
+  <url>
+    <loc>http://pre.render/chapter03/intro</loc>
+  </url>
+  <url>
+    <loc>http://pre.render/chapter03/func</loc>
+  </url>
+  <url>
+    <loc>http://pre.render/chapter03/recursion</loc>
+  </url>
+</urlset>
