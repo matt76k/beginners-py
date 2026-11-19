@@ -21,10 +21,10 @@ kernelspec:
 
 ```python
 def neko():
-    print('ネコ')
+    print("ネコ")
 
 def koneko():
-    print('コネコ')
+    print("コネコ")
 
 def main():
     neko()
@@ -65,12 +65,12 @@ main()
 
 ```python
 def neko():
-    print('ネコ')
-    print('ネコ')
+    print("ネコ")
+    print("ネコ")
     koneko()
 
 def koneko():
-    print('コネコ')
+    print("コネコ")
 
 def main():
     neko()
@@ -88,9 +88,9 @@ main()
 ```python
 def neko_or_koneko(b):
     if b == 0:
-        print('コネコ')
+        print("コネコ")
     else:
-        print('ネコ')
+        print("ネコ")
 
 neko_or_koneko(2)
 neko_or_koneko(1)
@@ -121,9 +121,9 @@ for i in range(2, -1, -1):
 ```python
 def neko_or_koneko(b):
     if b == 0:
-        print('コネコ')
+        print("コネコ")
     else:
-        print('ネコ')
+        print("ネコ")
         neko_or_koneko(b - 1)
 
 neko_or_koneko(2)
@@ -143,6 +143,31 @@ def countdown(n):
 
 countdown(2)
 ```
+
+再帰関数は値を返すこともできます。
+1から`n`までの和を求める関数`sum_to`で、値がどのように戻ってくるかを追ってみましょう。
+
+```python
+def sum_to(n):
+    if n == 0:
+        return 0
+    return n + sum_to(n - 1)
+
+print(sum_to(3))
+```
+
+`sum_to(3)`は、次の順に呼び出しと戻りが起こります。
+
+```
+sum_to(3) = 3 + sum_to(2)
+          = 3 + (2 + sum_to(1))
+          = 3 + (2 + (1 + sum_to(0)))
+          = 3 + (2 + (1 + 0))
+          = 6
+```
+
+`sum_to(0)`が0を返すと、待っていた`sum_to(1)`が`1 + 0`を計算して返します。
+同じように順に戻っていき、最後に`sum_to(3)`が6を返します。
 
 データ構造やアルゴリズムによっては、再帰関数が最も自然な表現方法になります。
 
@@ -202,22 +227,21 @@ print(factorial(5))
 
 ````
 
-## 数値の各桁の和を求める
-
-0以上の整数の各桁の数字を足し合わせる再帰関数`digit_sum`を作りましょう。
-例えば、$123 \rightarrow 1+2+3 = 6$ となります。
+## べき乗を計算する
+`x`の`n`乗を再帰的に計算する関数`power`を作りましょう。
+`n`は0以上の整数とし、この問題では`n = 0`のときの返り値を1とします。
 
 ````{dropdown} 解答例
 
 ```python
-def digit_sum(n):
-    if n < 10:
-        return n
+def power(x, n):
+    if n == 0:
+        return 1
     else:
-        return n % 10 + digit_sum(n // 10)
+        return x * power(x, n - 1)
 
-print(digit_sum(123))
-print(digit_sum(9876))
+print(power(2, 5))
+print(power(3, 4))
 ```
 
 ````
@@ -240,6 +264,26 @@ print(list_sum([1, 2, 3, 4, 5]))
 
 ````
 
+## 数値の各桁の和を求める
+
+0以上の整数の各桁の数字を足し合わせる再帰関数`digit_sum`を作りましょう。
+例えば、$123 \rightarrow 1+2+3 = 6$ となります。
+
+````{dropdown} 解答例
+
+```python
+def digit_sum(n):
+    if n < 10:
+        return n
+    else:
+        return n % 10 + digit_sum(n // 10)
+
+print(digit_sum(123))
+print(digit_sum(9876))
+```
+
+````
+
 ## 文字列を逆順にする
 
 文字列を逆順にして返す再帰関数`reverse_string`を作りましょう。
@@ -254,43 +298,6 @@ def reverse_string(s):
         return s[-1] + reverse_string(s[:-1])
 
 print(reverse_string("Python"))
-```
-
-````
-
-## べき乗を計算する
-`x`の`n`乗を再帰的に計算する関数`power`を作りましょう。
-`n`は0以上の整数とし、この問題では`n = 0`のときの返り値を1とします。
-
-````{dropdown} 解答例
-
-```python
-def power(x, n):
-    if n == 0:
-        return 1
-    else:
-        return x * power(x, n - 1)
-
-print(power(2, 5))
-print(power(3, 4))
-```
-
-````
-
-## 最大公約数を求める
-ユークリッドの互除法を使って、2つの正の整数の最大公約数を求める再帰関数`gcd`を作りましょう。
-
-````{dropdown} 解答例
-
-```python
-def gcd(a, b):
-    if b == 0:
-        return a
-    else:
-        return gcd(b, a % b)
-
-print(gcd(48, 18))
-print(gcd(100, 25))
 ```
 
 ````
@@ -316,6 +323,27 @@ print(is_palindrome("きんにくぼでぃでぼくにんき"))
 
 ````
 
+## 最大公約数を求める
+ユークリッドの互除法を使って、2つの正の整数の最大公約数を求める再帰関数`gcd`を作りましょう。
+ユークリッドの互除法は、「`a`と`b`の最大公約数は、`b`と`a % b`の最大公約数に等しい」という性質を使います。
+これを`b`が0になるまで繰り返すと、そのときの`a`が最大公約数です。
+例えば、$48$と$18$では、$(48, 18) \rightarrow (18, 12) \rightarrow (12, 6) \rightarrow (6, 0)$となり、最大公約数は6です。
+
+````{dropdown} 解答例
+
+```python
+def gcd(a, b):
+    if b == 0:
+        return a
+    else:
+        return gcd(b, a % b)
+
+print(gcd(48, 18))
+print(gcd(100, 25))
+```
+
+````
+
 ## 2進数変換を行う
 
 0以上の整数を、2進数を表す文字列に変換する再帰関数`to_binary`を作りましょう。
@@ -330,8 +358,9 @@ def to_binary(n):
         return "1"
     else:
         return to_binary(n // 2) + str(n % 2)
-print(to_binary(10))  # "1010"が表示される
-print(to_binary(7))   # "111"が表示される
+
+print(to_binary(10))  # 1010
+print(to_binary(7))   # 111
 ```
 
 ````
