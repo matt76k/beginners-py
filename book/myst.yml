@@ -1,0 +1,33 @@
+version: 1
+project:
+  title: Python練習帳
+  authors:
+    - name: 鳳凰院 龍聖
+  copyright: '2025'
+  github: https://github.com/matt76k/beginners-py
+  numbering:
+    title: true
+    headings: true
+  toc:
+    - file: intro.md
+    - file: chapter01/intro.md
+      children:
+        - file: chapter01/data.md
+        - file: chapter01/flow.md
+    - file: chapter02/intro.md
+      children:
+        - file: chapter02/writing.md
+        - file: chapter02/reading.md
+        - file: chapter02/question.md
+    - file: chapter03/intro.md
+      children:
+        - file: chapter03/func.md
+        - file: chapter03/recursion.md
+site:
+  options:
+    logo: cover.png
+    favicon: cover.png
+    folders: true
+    style: _static/custom.css
+    hide_authors: true
+  template: book-theme
