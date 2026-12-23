@@ -13,6 +13,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -22,17 +23,19 @@ MAC_CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 SHEET_WIDTH = 1080
 SCALE = 2
 PROBE_HEIGHT = 1000
+WORKERS = 4
 
 SHEET_CSS = """
 nav,.try,.sheet{display:none}
 .sheet:target{display:block;margin:0;max-width:none;scroll-margin:0}
 html,body{background:#fff;overflow:hidden}
 """
-# 撮影サイズを決めるため、対象シートの高さを title に書き出す
+# 撮影サイズを決めるための高さと、右端が切れているコードの数を title に書き出す
 MEASURE_JS = """<script>
 document.fonts.ready.then(()=>{
   const s=document.querySelector(".sheet:target");
-  document.title="height="+Math.ceil(s.getBoundingClientRect().height);
+  const clipped=[...s.querySelectorAll("pre,.scroll")].filter(e=>e.scrollWidth>e.clientWidth).length;
+  document.title="height="+Math.ceil(s.getBoundingClientRect().height)+" clipped="+clipped;
 });
 </script>"""
 
@@ -68,7 +71,7 @@ def main() -> None:
                 "--headless",
                 "--disable-gpu",
                 "--hide-scrollbars",
-                f"--user-data-dir={tmp}/profile",
+                f"--user-data-dir={tmp}/profile-{sheet}",
                 f"--force-device-scale-factor={SCALE}",
                 f"--window-size={SHEET_WIDTH},{height}",
                 "--virtual-time-budget=3000",
@@ -77,14 +80,25 @@ def main() -> None:
             ]
             return subprocess.run(cmd, check=True, capture_output=True, text=True).stdout
 
-        for sheet in ids:
-            match = re.search(r"<title>height=(\d+)", run(sheet, PROBE_HEIGHT, "--dump-dom"))
+        def shoot(sheet: str) -> str | None:
+            """撮影して、問題があればその内容を返す。"""
+            match = re.search(
+                r"<title>height=(\d+) clipped=(\d+)", run(sheet, PROBE_HEIGHT, "--dump-dom")
+            )
             if match is None:
-                sys.exit(f"{sheet} の高さを測れませんでした。")
-            height = int(match[1])
+                return f"{sheet} の高さを測れませんでした。"
+            height, clipped = int(match[1]), int(match[2])
+            if clipped:
+                return f"{sheet} で右端が切れているコードか表が {clipped} 個あります。"
             target = OUT / f"{sheet}.png"
             run(sheet, height, f"--screenshot={target}")
             print(f"✅ {target.relative_to(ROOT)} ({SHEET_WIDTH}x{height}, {target.stat().st_size // 1024} KB)")
+            return None
+
+        with ThreadPoolExecutor(WORKERS) as pool:
+            errors = [error for error in pool.map(shoot, ids) if error]
+        if errors:
+            sys.exit("\n".join(errors))
 
 
 if __name__ == "__main__":

@@ -12,10 +12,10 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:#e6f1f6;color:var(--ink);font:600 16px/1.65 var(--hand);word-break:auto-phrase}
-nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--purple);display:flex;flex-wrap:wrap;justify-content:center;gap:2px 6px;padding:6px}
+nav{position:sticky;top:0;z-index:5;background:#fffaee;border-bottom:3px dotted #e59a88;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 6px;padding:6px}
 nav a{color:var(--purple);text-decoration:none;padding:3px 12px;border-radius:6px}
 nav a:hover,nav a:focus-visible{background:#fdf1cd}
-.sheet{position:relative;max-width:1240px;margin:28px auto;padding:24px 30px 30px;background:#fff;border:2px solid var(--purple);border-radius:14px;scroll-margin-top:60px}
+.sheet{position:relative;max-width:1240px;margin:28px auto;padding:24px 30px 30px;background:#fff;border:2px solid #c9b79c;border-radius:14px;scroll-margin-top:60px}
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
 header .ic{width:84px;height:84px}
 header div{text-align:center}
@@ -40,10 +40,10 @@ li{margin:3px 0}
 .star>li::before{content:"★";color:var(--orange);position:absolute;left:0}
 .star.bs>li::before{color:#2f6196}
 .dot>li::before{content:"✓";position:absolute;left:0;top:.3em;width:1.25em;height:1.25em;font-size:.8em;line-height:1.25em;text-align:center;border-radius:50%;background:var(--purple);color:#fff}
-.box{border:2px solid var(--blue);border-radius:10px;padding:12px 16px}
+.box{border:2px solid #a9cbdc;border-radius:10px;padding:12px 16px}
 .sec>.box+.box,.sec>*+.box,.sec>*+table,.sec>*+pre,.sec>*+.scroll,.sec>*+.row{margin-top:10px}
 .dash{border-style:dashed}
-.g{border-color:var(--green)}.o{border-color:var(--orange)}.p{border-color:var(--pink)}.v{border-color:var(--violet)}
+.g{border-color:#a9c088}.o{border-color:#f0c95a}.p,.v{border-color:#e59a88}
 .row{display:flex;gap:14px;align-items:center}
 .row>*{min-width:0}.row>.grow{flex:1 1 0}
 .row>pre.grow{flex:1 1 auto}
@@ -51,23 +51,22 @@ li{margin:3px 0}
 .cols:not(.main){align-items:stretch}
 .sec.box>.ic{display:block;margin-left:auto}
 .scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;border:2px solid #a08a6c;font-size:15px;line-height:1.5}
-th,td{border:1px solid #d3c3a8;padding:5px 9px;text-align:left;vertical-align:top}
-th{background:#e7efda;color:var(--green);text-align:center;font-family:var(--round)}
+table{width:100%;border-collapse:collapse;border:1px solid #c9d9b4;font-size:15px;line-height:1.5}
+th,td{border:1px solid #c9d9b4;padding:5px 9px;text-align:left;vertical-align:top}
+th{background:#e7efda;color:#43301f;text-align:center;font-family:var(--round)}
 th,td:first-child{word-break:keep-all}
-.bt th{background:#e6f1f6;color:var(--navy)}.vt th{background:#fdf0ec;color:var(--purple)}
-pre{margin:0;padding:12px 16px;border:2px solid var(--blue);border-radius:8px;font:500 13px/1.7 var(--mono);overflow-x:auto;background:#fffaee}
+pre{margin:0;padding:12px 16px;border:1px solid #ead9b8;border-left:5px solid #f0c95a;border-radius:8px;font:500 13px/1.7 var(--mono);overflow-x:auto;background:#fffaee}
 td pre,.box pre,pre.n{border:0;padding:0;background:none}
 code{font:500 .9em/1.5 var(--mono);overflow-wrap:break-word}
 td code{white-space:pre-wrap}
-.kw{color:#2f6196}.st{color:var(--red)}.cm{color:var(--green)}
-mark{background:#ffe873;border-radius:5px;padding:0 4px;color:inherit}
+.kw{color:#2f6196;font-weight:700}.st{color:var(--red)}.cm{color:#766a5c}
+mark{background:#fbe39a;border-radius:5px;padding:0 4px;color:inherit}
 .gr{color:var(--green)}.re{color:var(--red)}.bl{color:var(--blue)}.or{color:var(--orange)}
 .cloud{flex:0 0 200px;min-height:140px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:26px 30px;color:var(--blue);line-height:1.5;
 background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='6 -2 190 150' preserveAspectRatio='none'%3E%3Cpath d='M40 120A24 24 0 0 1 18 84A24 24 0 0 1 24 44A26 26 0 0 1 62 20A28 28 0 0 1 108 12A28 28 0 0 1 152 22A26 26 0 0 1 180 54A24 24 0 0 1 184 94A26 26 0 0 1 156 122A34 34 0 0 1 100 129A36 36 0 0 1 40 120Z' fill='%23fff' stroke='%237fb0c8' stroke-width='2'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .cloud b{text-decoration:underline;text-underline-offset:4px}
-.sticky{flex:0 0 210px;position:relative;background:#fdeeb0;border:1px solid #d9b64a;padding:22px 16px 14px;text-align:center;box-shadow:2px 3px 5px #0002}
-.sticky::before{content:"";position:absolute;top:-8px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--red);box-shadow:inset -3px -3px 0 #8e0d12}
+.sticky{flex:0 0 210px;position:relative;background:#fdf1cd;border:1px solid #f0c95a;padding:22px 16px 14px;text-align:center;box-shadow:2px 3px 5px #0002}
+.sticky::before{content:"";position:absolute;top:-8px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#e59a88;box-shadow:inset -3px -3px 0 #c97b69}
 .ic{width:52px;height:52px;flex:none}
 .sm{width:30px;height:30px;vertical-align:middle}
 .flow{display:flex;align-items:center;gap:12px}
@@ -76,7 +75,7 @@ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vie
 .arr{font-size:26px}
 .idx{table-layout:fixed;border:0;text-align:center}
 .idx td,.idx th{text-align:center;border:0;background:none;padding:3px 2px;color:inherit}
-.idx .cell td{border:2px solid #222}
+.idx .cell td{border:2px solid #a08a6c;background:#fffaee}
 .idx .neg td{color:var(--red)}.idx .pos td,.idx td.bl{color:var(--blue)}.idx td.re{color:var(--red)}
 .quick{margin-top:24px;border:2px dashed var(--pink);border-radius:12px;padding:14px 20px}
 .quick .cols{gap:0}
@@ -99,33 +98,34 @@ header .ic{width:44px;height:44px}
 .tight.res td:last-child code{white-space:pre}
 .cheat .box{padding:10px 12px}
 .out{flex:0 0 auto;max-width:45%}
-.try{border-color:var(--green)}.try .cols>*{border-color:#a5d3ae}
+.try{border:2px solid #a9cbdc;background:#e6f1f6}.try .cols>*{border-color:#a9cbdc}
 .q pre{margin:6px 0}
 summary{cursor:pointer;color:var(--green)}
+details{padding:4px 12px;border:2px dashed #a9c088;border-radius:12px;background:#fff}
 details[open] summary{margin-bottom:6px}
 @media(max-width:860px){.out{max-width:none}.try .q{margin-bottom:18px}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="py" viewBox="0 0 48 48"><g stroke="#222" stroke-width="2" stroke-linejoin="round"><path fill="#4a7fd0" d="M24 4c-8 0-10 3-10 7v5h11v2H10c-5 0-7 4-7 8s2 9 7 9h4v-6c0-4 3-6 6-6h9c4 0 6-3 6-6v-6c0-5-4-7-11-7z"/><path fill="#f7d154" d="M24 44c8 0 10-3 10-7v-5H23v-2h15c5 0 7-4 7-8s-2-9-7-9h-3v6c0 4-3 6-6 6h-9c-4 0-6 3-6 6v6c0 5 4 7 10 7z"/></g><circle cx="19" cy="10" r="2" fill="#fff"/><circle cx="29" cy="38" r="2" fill="#fff"/></symbol>
-<symbol id="laptop" viewBox="0 0 48 48"><g fill="#d9cdf0" stroke="#222" stroke-width="2" stroke-linejoin="round"><rect x="9" y="8" width="30" height="22" rx="2"/><path d="M9 30h30l6 9H3z"/></g><path d="M20 15l-5 4 5 4m8-8l5 4-5 4m-3-9l-3 10" fill="none" stroke="#222" stroke-width="2"/></symbol>
-<symbol id="star" viewBox="0 0 48 48"><path d="M24 5l6 13 14 1-11 9 4 14-13-8-13 8 4-14L4 19l14-1z" fill="#ffd84d" stroke="#222" stroke-width="2" stroke-linejoin="round"/></symbol>
-<symbol id="bulb" viewBox="0 0 48 48"><path d="M24 9a12 12 0 0 0-7 22v5h14v-5a12 12 0 0 0-7-22z" fill="#ffd84d" stroke="#222" stroke-width="2"/><path d="M18 40h12M20 44h8M24 1v4M7 7l3 3M41 7l-3 3M3 21h4M41 21h4M20 23l4 4 4-4v0" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"/></symbol>
-<symbol id="gear" viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="none" stroke="#222" stroke-width="6" stroke-dasharray="7 5.57"/><circle cx="24" cy="24" r="12" fill="#ece2f8" stroke="#222" stroke-width="2"/><circle cx="24" cy="24" r="4" fill="#fff" stroke="#222" stroke-width="2"/></symbol>
-<symbol id="mag" viewBox="0 0 48 48"><path d="M29 29l14 14" stroke="#222" stroke-width="6" stroke-linecap="round"/><circle cx="19" cy="19" r="13" fill="#e8f2fd" stroke="#222" stroke-width="3"/></symbol>
-<symbol id="note" viewBox="0 0 48 48"><rect x="10" y="4" width="30" height="40" rx="3" fill="#4a7fd0" stroke="#222" stroke-width="2"/><rect x="17" y="12" width="17" height="9" fill="#fff"/><path d="M6 11h8M6 19h8M6 27h8M6 35h8" stroke="#222" stroke-width="2.5"/></symbol>
-<symbol id="pen" viewBox="0 0 48 48"><path d="M5 43l3-12L32 7l9 9-24 24z" fill="#f08aa8" stroke="#222" stroke-width="2" stroke-linejoin="round"/><path d="M5 43l3-12 9 9z" fill="#f6dcb0" stroke="#222" stroke-width="2"/></symbol>
+<symbol id="py" viewBox="0 0 48 48"><g stroke="#5b3a26" stroke-width="2" stroke-linejoin="round"><path fill="#6fa3c8" d="M24 4c-8 0-10 3-10 7v5h11v2H10c-5 0-7 4-7 8s2 9 7 9h4v-6c0-4 3-6 6-6h9c4 0 6-3 6-6v-6c0-5-4-7-11-7z"/><path fill="#f3cf63" d="M24 44c8 0 10-3 10-7v-5H23v-2h15c5 0 7-4 7-8s-2-9-7-9h-3v6c0 4-3 6-6 6h-9c-4 0-6 3-6 6v6c0 5 4 7 10 7z"/></g><circle cx="19" cy="10" r="2" fill="#fff"/><circle cx="29" cy="38" r="2" fill="#fff"/></symbol>
+<symbol id="laptop" viewBox="0 0 48 48"><g fill="#cfe2ea" stroke="#5b3a26" stroke-width="2" stroke-linejoin="round"><rect x="9" y="8" width="30" height="22" rx="2"/><path d="M9 30h30l6 9H3z"/></g><path d="M20 15l-5 4 5 4m8-8l5 4-5 4m-3-9l-3 10" fill="none" stroke="#5b3a26" stroke-width="2"/></symbol>
+<symbol id="star" viewBox="0 0 48 48"><path d="M24 5l6 13 14 1-11 9 4 14-13-8-13 8 4-14L4 19l14-1z" fill="#f3cf63" stroke="#5b3a26" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="bulb" viewBox="0 0 48 48"><path d="M24 9a12 12 0 0 0-7 22v5h14v-5a12 12 0 0 0-7-22z" fill="#f3cf63" stroke="#5b3a26" stroke-width="2"/><path d="M18 40h12M20 44h8M24 1v4M7 7l3 3M41 7l-3 3M3 21h4M41 21h4M20 23l4 4 4-4v0" fill="none" stroke="#5b3a26" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="gear" viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="none" stroke="#5b3a26" stroke-width="6" stroke-dasharray="7 5.57"/><circle cx="24" cy="24" r="12" fill="#fdf1cd" stroke="#5b3a26" stroke-width="2"/><circle cx="24" cy="24" r="4" fill="#fff" stroke="#5b3a26" stroke-width="2"/></symbol>
+<symbol id="mag" viewBox="0 0 48 48"><path d="M29 29l14 14" stroke="#5b3a26" stroke-width="6" stroke-linecap="round"/><circle cx="19" cy="19" r="13" fill="#e6f1f6" stroke="#5b3a26" stroke-width="3"/></symbol>
+<symbol id="note" viewBox="0 0 48 48"><rect x="10" y="4" width="30" height="40" rx="3" fill="#6fa3c8" stroke="#5b3a26" stroke-width="2"/><rect x="17" y="12" width="17" height="9" fill="#fff"/><path d="M6 11h8M6 19h8M6 27h8M6 35h8" stroke="#5b3a26" stroke-width="2.5"/></symbol>
+<symbol id="pen" viewBox="0 0 48 48"><path d="M5 43l3-12L32 7l9 9-24 24z" fill="#e59a88" stroke="#5b3a26" stroke-width="2" stroke-linejoin="round"/><path d="M5 43l3-12 9 9z" fill="#f6dcb0" stroke="#5b3a26" stroke-width="2"/></symbol>
 <symbol id="key" viewBox="0 0 48 48"><path d="M21 27L42 6M35 13l6 6M29 19l5 5" stroke="#b98a10" stroke-width="5" stroke-linecap="round"/><circle cx="14" cy="33" r="8" fill="none" stroke="#b98a10" stroke-width="5"/></symbol>
-<symbol id="parcel" viewBox="0 0 48 48"><path d="M5 15l19-9 19 9v20l-19 9-19-9z" fill="#d9a066" stroke="#222" stroke-width="2" stroke-linejoin="round"/><path d="M5 15l19 9 19-9M24 24v20" fill="none" stroke="#222" stroke-width="2"/></symbol>
-<symbol id="recipe" viewBox="0 0 48 48"><path d="M8 6h28v36H8z" fill="#fff" stroke="#222" stroke-width="2.5"/><path d="M13 6v36" stroke="#222" stroke-width="2"/><path d="M19 34v-8a5 5 0 0 1 1-10 6 6 0 0 1 10 0 5 5 0 0 1 1 10v8z" fill="#fff" stroke="#222" stroke-width="2"/></symbol>
-<symbol id="clip" viewBox="0 0 48 48"><rect x="8" y="7" width="32" height="38" rx="3" fill="#fff" stroke="#222" stroke-width="2.5"/><rect x="17" y="3" width="14" height="8" rx="2" fill="#4a7fd0" stroke="#222" stroke-width="2"/><path d="M13 19l3 3 4-5M13 28l3 3 4-5M13 37l3 3 4-5" fill="none" stroke="#156b2c" stroke-width="2.5"/><path d="M24 20h11M24 29h11M24 38h11" stroke="#222" stroke-width="2"/></symbol>
-<symbol id="clock" viewBox="0 0 48 48"><circle cx="11" cy="11" r="6" fill="#4a7fd0" stroke="#222" stroke-width="2"/><circle cx="37" cy="11" r="6" fill="#4a7fd0" stroke="#222" stroke-width="2"/><circle cx="24" cy="26" r="17" fill="#fff" stroke="#222" stroke-width="3"/><path d="M24 15v11l7 4" fill="none" stroke="#222" stroke-width="2.5"/></symbol>
-<symbol id="puz" viewBox="0 0 48 48"><g stroke="#222" stroke-width="2"><path d="M12 4h8a4 4 0 0 0 8 0h8v20H12z" fill="#2f6fd0"/><path d="M12 24h8a4 4 0 0 1 8 0h8v20H12v-6a4 4 0 0 1 0-8z" fill="#ffd23d"/></g></symbol>
-<symbol id="rocket" viewBox="0 0 48 48"><g stroke="#222" stroke-width="2" stroke-linejoin="round"><path d="M14 24l-9 3 6 5zM24 34l-3 9-5-6z" fill="#e2373d"/><path d="M12 29C16 15 27 5 43 5c0 16-10 27-24 31z" fill="#6f9be0"/><circle cx="29" cy="19" r="4.5" fill="#fff"/></g><path d="M12 36l-7 7" stroke="#f0a020" stroke-width="4" stroke-linecap="round"/></symbol>
-<symbol id="target" viewBox="0 0 48 48"><g fill="#fff" stroke="#0f2c84" stroke-width="4"><circle cx="22" cy="26" r="18"/><circle cx="22" cy="26" r="9"/></g><circle cx="22" cy="26" r="3" fill="#0f2c84"/><path d="M22 26L43 5" stroke="#0f2c84" stroke-width="3"/></symbol>
-<symbol id="books" viewBox="0 0 48 48"><g stroke="#222" stroke-width="2"><rect x="4" y="31" width="38" height="10" rx="2" fill="#6f9be0"/><rect x="8" y="20" width="34" height="11" rx="2" fill="#fff"/><rect x="6" y="10" width="32" height="10" rx="2" fill="#5bb56f"/></g></symbol>
-<symbol id="wrench" viewBox="0 0 48 48"><path d="M31 5a11 11 0 0 0-9 15L6 36a4 4 0 0 0 6 6l16-16a11 11 0 0 0 15-13l-7 6-7-7z" fill="#a9b9dc" stroke="#222" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="parcel" viewBox="0 0 48 48"><path d="M5 15l19-9 19 9v20l-19 9-19-9z" fill="#d9a066" stroke="#5b3a26" stroke-width="2" stroke-linejoin="round"/><path d="M5 15l19 9 19-9M24 24v20" fill="none" stroke="#5b3a26" stroke-width="2"/></symbol>
+<symbol id="recipe" viewBox="0 0 48 48"><path d="M8 6h28v36H8z" fill="#fff" stroke="#5b3a26" stroke-width="2.5"/><path d="M13 6v36" stroke="#5b3a26" stroke-width="2"/><path d="M19 34v-8a5 5 0 0 1 1-10 6 6 0 0 1 10 0 5 5 0 0 1 1 10v8z" fill="#fff" stroke="#5b3a26" stroke-width="2"/></symbol>
+<symbol id="clip" viewBox="0 0 48 48"><rect x="8" y="7" width="32" height="38" rx="3" fill="#fff" stroke="#5b3a26" stroke-width="2.5"/><rect x="17" y="3" width="14" height="8" rx="2" fill="#6fa3c8" stroke="#5b3a26" stroke-width="2"/><path d="M13 19l3 3 4-5M13 28l3 3 4-5M13 37l3 3 4-5" fill="none" stroke="#54733a" stroke-width="2.5"/><path d="M24 20h11M24 29h11M24 38h11" stroke="#5b3a26" stroke-width="2"/></symbol>
+<symbol id="clock" viewBox="0 0 48 48"><circle cx="11" cy="11" r="6" fill="#6fa3c8" stroke="#5b3a26" stroke-width="2"/><circle cx="37" cy="11" r="6" fill="#6fa3c8" stroke="#5b3a26" stroke-width="2"/><circle cx="24" cy="26" r="17" fill="#fff" stroke="#5b3a26" stroke-width="3"/><path d="M24 15v11l7 4" fill="none" stroke="#5b3a26" stroke-width="2.5"/></symbol>
+<symbol id="puz" viewBox="0 0 48 48"><g stroke="#5b3a26" stroke-width="2"><path d="M12 4h8a4 4 0 0 0 8 0h8v20H12z" fill="#6fa3c8"/><path d="M12 24h8a4 4 0 0 1 8 0h8v20H12v-6a4 4 0 0 1 0-8z" fill="#f3cf63"/></g></symbol>
+<symbol id="rocket" viewBox="0 0 48 48"><g stroke="#5b3a26" stroke-width="2" stroke-linejoin="round"><path d="M14 24l-9 3 6 5zM24 34l-3 9-5-6z" fill="#e59a88"/><path d="M12 29C16 15 27 5 43 5c0 16-10 27-24 31z" fill="#8fbcd6"/><circle cx="29" cy="19" r="4.5" fill="#fff"/></g><path d="M12 36l-7 7" stroke="#f0c95a" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="target" viewBox="0 0 48 48"><g fill="#fff" stroke="#2f6196" stroke-width="4"><circle cx="22" cy="26" r="18"/><circle cx="22" cy="26" r="9"/></g><circle cx="22" cy="26" r="3" fill="#2f6196"/><path d="M22 26L43 5" stroke="#2f6196" stroke-width="3"/></symbol>
+<symbol id="books" viewBox="0 0 48 48"><g stroke="#5b3a26" stroke-width="2"><rect x="4" y="31" width="38" height="10" rx="2" fill="#8fbcd6"/><rect x="8" y="20" width="34" height="11" rx="2" fill="#fff"/><rect x="6" y="10" width="32" height="10" rx="2" fill="#8fae6b"/></g></symbol>
+<symbol id="wrench" viewBox="0 0 48 48"><path d="M31 5a11 11 0 0 0-9 15L6 36a4 4 0 0 0 6 6l16-16a11 11 0 0 0 15-13l-7 6-7-7z" fill="#a9cbdc" stroke="#5b3a26" stroke-width="2" stroke-linejoin="round"/></symbol>
 </defs></svg>
 
 <nav aria-label="シート一覧"><a href="#basics">基礎</a><a href="#lists">リスト</a><a href="#branch">分岐</a><a href="#loop">反復</a><a href="#patterns">定番の型</a><a href="#dicts">辞書</a><a href="#functions">関数</a><a href="#recursion">再帰</a></nav>
@@ -423,7 +423,7 @@ print(sum_to(3))</pre><div class="box dash g out"><h4>出力</h4><pre class="n">
           = 3 + (2 + sum_to(1))
           = 3 + (2 + (1 + sum_to(0)))
           = 3 + (2 + (1 + 0))
-          = 6</pre></div></section><section class="sec" style="--n:5"><h3>5. <span>問題の小さくし方</span></h3><div class="scroll"><table class="bt tight"><tr><th>問題</th><th>終了条件</th><th>小さくする方法</th></tr><tr><td>階乗</td><td><code>n</code>が0か1</td><td><code>n * factorial(n - 1)</code></td></tr><tr><td>リストの合計</td><td>空リスト</td><td><code>lst[0] + list_sum(lst[1:])</code></td></tr><tr><td>各桁の和</td><td>1桁</td><td><code>n % 10 + digit_sum(n // 10)</code></td></tr><tr><td>逆順</td><td>1文字以下</td><td><code>s[-1] + reverse_string(s[:-1])</code></td></tr><tr><td>最大公約数</td><td><code>b</code>が0</td><td><code>gcd(b, a % b)</code></td></tr></table></div></section></div><div class="col"><section class="sec" style="--n:2"><h3>2. <span>必要な2つのもの</span></h3><div class="box p"><ol><li><mark>終了条件</mark>：自分を呼ばずに終わる場合</li><li><mark>終了条件に近づく呼び出し</mark>：<code>n - 1</code>など</li></ol></div><div class="row wrap"><div class="grow">どちらかが欠けると、呼び出しが終わらない。</div><div class="sticky"><h4 class="r">書く順番</h4>まず終了条件から！</div></div></section><section class="sec" style="--n:4"><h3>4. <span>定義をそのまま書く</span></h3><div class="row wrap top"><pre class="grow">def fib(n):
+          = 6</pre></div></section><section class="sec" style="--n:5"><h3>5. <span>問題の小さくし方</span></h3><div class="scroll"><table class="bt tight"><tr><th>問題</th><th>終了条件</th><th>小さくする方法</th></tr><tr><td>階乗</td><td><code>n</code>が0か1</td><td><code>n * factorial(n - 1)</code></td></tr><tr><td>リストの合計</td><td>空リスト</td><td><code>lst[0] + list_sum(lst[1:])</code></td></tr><tr><td>各桁の和</td><td>1桁</td><td><code>n % 10 + digit_sum(n // 10)</code></td></tr><tr><td>逆順</td><td>1文字以下</td><td><code>s[-1] + reverse_string(s[:-1])</code></td></tr><tr><td>最大公約数</td><td><code>b</code>が0</td><td><code>gcd(b, a % b)</code></td></tr></table></div></section></div><div class="col"><section class="sec" style="--n:2"><h3>2. <span>必要な2つのもの</span></h3><div class="box p"><ol><li><mark>終了条件</mark>：自分を呼ばずに終わる場合</li><li><mark>終了条件に近づく呼び出し</mark>：<code>n - 1</code>など</li></ol></div><div class="row wrap"><div class="grow">どちらかが欠けると、呼び出しが終わらない。</div><div class="sticky"><h4 class="r">書く順番</h4>まず終了条件から！</div></div></section><section class="sec" style="--n:4"><h3>4. <span>定義をそのまま書く</span></h3><div class="row wrap top" style="flex-direction:column;align-items:stretch"><pre>def fib(n):
     if n == 0:
         return 0
     elif n == 1:
@@ -431,7 +431,7 @@ print(sum_to(3))</pre><div class="box dash g out"><h4>出力</h4><pre class="n">
     return fib(n - 1) + fib(n - 2)
 
 fibs = [fib(i) for i in range(8)]
-print(fibs)</pre><div class="box dash g out"><h4>出力</h4><pre class="n">[0, 1, 1, 2, 3, 5, 8, 13]</pre></div></div><div class="box dash">フィボナッチ数列の定義 F(n) = F(n-1) + F(n-2) と同じ形になる。</div></section><section class="sec" style="--n:6"><h3>6. <span>間違えやすいところ</span></h3><div class="box o"><ul class="star"><li>終了条件を書き忘れる</li><li>引数が小さくなっていない</li><li><code>return</code>を忘れ、結果が<code>None</code>になる</li></ul></div></section></div></div>
+print(fibs)</pre><div class="box dash g out" style="max-width:none"><h4>出力</h4><pre class="n">[0, 1, 1, 2, 3, 5, 8, 13]</pre></div></div><div class="box dash">フィボナッチ数列の定義 F(n) = F(n-1) + F(n-2) と同じ形になる。</div></section><section class="sec" style="--n:6"><h3>6. <span>間違えやすいところ</span></h3><div class="box o"><ul class="star"><li>終了条件を書き忘れる</li><li>引数が小さくなっていない</li><li><code>return</code>を忘れ、結果が<code>None</code>になる</li></ul></div></section></div></div>
 <section class="quick"><h3><svg class="sm"><use href="#key"/></svg> 直前の総復習</h3><div class="cols three"><ul class="chk"><li>自分自身を呼び出す関数</li><li>終了条件を必ず書く</li></ul><ul class="chk"><li>呼ぶたびに終了条件へ近づける</li><li>結果は<code>return</code>で返す</li></ul><ul class="chk"><li>値は内側から順に戻る</li><li>迷ったら紙に書いて追う</li></ul></div></section>
 <section class="quick try"><h3><svg class="sm"><use href="#pen"/></svg> 書いて確かめよう</h3><div class="cols three"><div class="q"><p>何が表示される？</p><pre>def f(n):
     if n == 0:
