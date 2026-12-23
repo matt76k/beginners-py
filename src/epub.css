@@ -126,6 +126,31 @@ td code {
   border-radius: 14px;
 }
 
+/* 総復習のシート。前後で改ページし、1ページに1枚だけ載せる。
+   vh はリーダーの余白を含むことがあるので、100vh より小さくする */
+.review-sheet {
+  margin: 0;
+  text-align: center;
+  page-break-before: always;
+  break-before: page;
+  page-break-after: always;
+  break-after: page;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.review-sheet p {
+  margin: 0;
+  line-height: 0;
+}
+
+.review-sheet img {
+  max-width: 100%;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+}
+
 .epigraph {
   padding: 0.8em 1em;
   border: 2px dashed #e59a88;

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python練習帳 総復習ノート</title>
+<style>
+:root{--ink:#33291f;--purple:#5b3a26;--violet:#e59a88;--navy:#43301f;--blue:#2f6196;--green:#54733a;--red:#a8452f;--orange:#a3620f;--pink:#e59a88;
+--hand:"Klee One","Klee","YuKyokasho","Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic",sans-serif;
+--round:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic",sans-serif;
+--mono:"SF Mono",Menlo,Consolas,"Hiragino Sans","Yu Gothic",monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#e6f1f6;color:var(--ink);font:600 16px/1.65 var(--hand);word-break:auto-phrase}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--purple);display:flex;flex-wrap:wrap;justify-content:center;gap:2px 6px;padding:6px}
+nav a{color:var(--purple);text-decoration:none;padding:3px 12px;border-radius:6px}
+nav a:hover,nav a:focus-visible{background:#fdf1cd}
+.sheet{position:relative;max-width:1240px;margin:28px auto;padding:24px 30px 30px;background:#fff;border:2px solid var(--purple);border-radius:14px;scroll-margin-top:60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+header .ic{width:84px;height:84px}
+header div{text-align:center}
+h2{margin:0;font:800 clamp(30px,5vw,56px)/1.25 var(--round);color:var(--purple);text-decoration:underline wavy var(--violet) 3px;text-underline-offset:10px}
+header p{margin:14px 0 0;font:700 26px/1.3 var(--round);color:var(--purple)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px 34px;align-items:start}
+.col{display:flex;flex-direction:column;gap:22px;min-width:0}
+.three{grid-template-columns:repeat(3,1fr);gap:22px}
+.sec{min-width:0;position:relative}
+.gap{margin-top:22px}
+h3{margin:0 0 10px;font:700 20px/1.4 var(--round);color:var(--purple)}
+h3 span{border-bottom:2px solid #c9d9b4}
+.circled h3 b{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:8px;border:2.5px solid var(--purple);border-radius:50%;background:#fdf1cd}
+h4{margin:0 0 6px;font:700 16px/1.5 var(--round);color:var(--green)}
+h4.r{color:var(--red)}h4.b{color:var(--blue)}h4.o{color:var(--orange)}h4.p{color:var(--pink)}h4.c{text-align:center}
+p{margin:0 0 6px}
+ul,ol{margin:0;padding-left:1.4em}
+li{margin:3px 0}
+.chk,.star,.dot{list-style:none;padding-left:0}
+.chk>li,.star>li,.dot>li{padding-left:1.6em;position:relative}
+.chk>li::before{content:"✓";color:var(--green);position:absolute;left:0;font-weight:800}
+.star>li::before{content:"★";color:var(--orange);position:absolute;left:0}
+.star.bs>li::before{color:#2f6196}
+.dot>li::before{content:"✓";position:absolute;left:0;top:.3em;width:1.25em;height:1.25em;font-size:.8em;line-height:1.25em;text-align:center;border-radius:50%;background:var(--purple);color:#fff}
+.box{border:2px solid var(--blue);border-radius:10px;padding:12px 16px}
+.sec>.box+.box,.sec>*+.box,.sec>*+table,.sec>*+pre,.sec>*+.scroll,.sec>*+.row{margin-top:10px}
+.dash{border-style:dashed}
+.g{border-color:var(--green)}.o{border-color:var(--orange)}.p{border-color:var(--pink)}.v{border-color:var(--violet)}
+.row{display:flex;gap:14px;align-items:center}
+.row>*{min-width:0}.row>.grow{flex:1 1 0}
+.row>pre.grow{flex:1 1 auto}
+.row.top{align-items:flex-start}
+.cols:not(.main){align-items:stretch}
+.sec.box>.ic{display:block;margin-left:auto}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;border:2px solid #a08a6c;font-size:15px;line-height:1.5}
+th,td{border:1px solid #d3c3a8;padding:5px 9px;text-align:left;vertical-align:top}
+th{background:#e7efda;color:var(--green);text-align:center;font-family:var(--round)}
+th,td:first-child{word-break:keep-all}
+.bt th{background:#e6f1f6;color:var(--navy)}.vt th{background:#fdf0ec;color:var(--purple)}
+pre{margin:0;padding:12px 16px;border:2px solid var(--blue);border-radius:8px;font:500 13px/1.7 var(--mono);overflow-x:auto;background:#fffaee}
+td pre,.box pre,pre.n{border:0;padding:0;background:none}
+code{font:500 .9em/1.5 var(--mono);overflow-wrap:break-word}
+td code{white-space:pre-wrap}
+.kw{color:#2f6196}.st{color:var(--red)}.cm{color:var(--green)}
+mark{background:#ffe873;border-radius:5px;padding:0 4px;color:inherit}
+.gr{color:var(--green)}.re{color:var(--red)}.bl{color:var(--blue)}.or{color:var(--orange)}
+.cloud{flex:0 0 200px;min-height:140px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:26px 30px;color:var(--blue);line-height:1.5;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='6 -2 190 150' preserveAspectRatio='none'%3E%3Cpath d='M40 120A24 24 0 0 1 18 84A24 24 0 0 1 24 44A26 26 0 0 1 62 20A28 28 0 0 1 108 12A28 28 0 0 1 152 22A26 26 0 0 1 180 54A24 24 0 0 1 184 94A26 26 0 0 1 156 122A34 34 0 0 1 100 129A36 36 0 0 1 40 120Z' fill='%23fff' stroke='%237fb0c8' stroke-width='2'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.cloud b{text-decoration:underline;text-underline-offset:4px}
+.sticky{flex:0 0 210px;position:relative;background:#fdeeb0;border:1px solid #d9b64a;padding:22px 16px 14px;text-align:center;box-shadow:2px 3px 5px #0002}
+.sticky::before{content:"";position:absolute;top:-8px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--red);box-shadow:inset -3px -3px 0 #8e0d12}
+.ic{width:52px;height:52px;flex:none}
+.sm{width:30px;height:30px;vertical-align:middle}
+.flow{display:flex;align-items:center;gap:12px}
+.flow .box{flex:1;text-align:center}
+.flow .ic{display:block;margin:4px auto 0}
+.arr{font-size:26px}
+.idx{table-layout:fixed;border:0;text-align:center}
+.idx td,.idx th{text-align:center;border:0;background:none;padding:3px 2px;color:inherit}
+.idx .cell td{border:2px solid #222}
+.idx .neg td{color:var(--red)}.idx .pos td,.idx td.bl{color:var(--blue)}.idx td.re{color:var(--red)}
+.quick{margin-top:24px;border:2px dashed var(--pink);border-radius:12px;padding:14px 20px}
+.quick .cols{gap:0}
+.quick .cols>*{padding:0 18px;border-left:2px solid #f0c9bf}
+.quick .cols>*:first-child{border:0;padding-left:0}
+@media(max-width:860px){
+.sheet{margin:12px 6px;padding:16px 12px}
+.cols{grid-template-columns:minmax(0,1fr)}
+.main>.col{display:contents}.main .sec{order:var(--n)}
+.row.wrap,.flow{flex-direction:column;align-items:stretch}
+.flow{align-items:stretch;text-align:center}.flow .arr{transform:rotate(90deg)}
+.row.wrap>.grow{flex:none}
+.cloud,.sticky{flex:none;align-self:center;width:220px}
+header .ic{width:44px;height:44px}
+.quick .cols>*{padding:0;border:0}}
+@media print{body{background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact}nav{display:none}.sheet{margin:0;max-width:none;break-after:page}.sec{break-inside:avoid}}
+.tight td,.tight th{padding:5px 6px}
+.tight{font-size:14px}
+.tight td code{font-size:11.5px}
+.tight.res td:last-child code{white-space:pre}
+.cheat .box{padding:10px 12px}
+.out{flex:0 0 auto;max-width:45%}
+.try{border-color:var(--green)}.try .cols>*{border-color:#a5d3ae}
+.q pre{margin:6px 0}
+summary{cursor:pointer;color:var(--green)}
+details[open] summary{margin-bottom:6px}
+@media(max-width:860px){.out{max-width:none}.try .q{margin-bottom:18px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="py" viewBox="0 0 48 48"><g stroke="#222" stroke-width="2" stroke-linejoin="round"><path fill="#4a7fd0" d="M24 4c-8 0-10 3-10 7v5h11v2H10c-5 0-7 4-7 8s2 9 7 9h4v-6c0-4 3-6 6-6h9c4 0 6-3 6-6v-6c0-5-4-7-11-7z"/><path fill="#f7d154" d="M24 44c8 0 10-3 10-7v-5H23v-2h15c5 0 7-4 7-8s-2-9-7-9h-3v6c0 4-3 6-6 6h-9c-4 0-6 3-6 6v6c0 5 4 7 10 7z"/></g><circle cx="19" cy="10" r="2" fill="#fff"/><circle cx="29" cy="38" r="2" fill="#fff"/></symbol>
+<symbol id="laptop" viewBox="0 0 48 48"><g fill="#d9cdf0" stroke="#222" stroke-width="2" stroke-linejoin="round"><rect x="9" y="8" width="30" height="22" rx="2"/><path d="M9 30h30l6 9H3z"/></g><path d="M20 15l-5 4 5 4m8-8l5 4-5 4m-3-9l-3 10" fill="none" stroke="#222" stroke-width="2"/></symbol>
+<symbol id="star" viewBox="0 0 48 48"><path d="M24 5l6 13 14 1-11 9 4 14-13-8-13 8 4-14L4 19l14-1z" fill="#ffd84d" stroke="#222" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="bulb" viewBox="0 0 48 48"><path d="M24 9a12 12 0 0 0-7 22v5h14v-5a12 12 0 0 0-7-22z" fill="#ffd84d" stroke="#222" stroke-width="2"/><path d="M18 40h12M20 44h8M24 1v4M7 7l3 3M41 7l-3 3M3 21h4M41 21h4M20 23l4 4 4-4v0" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="gear" viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="none" stroke="#222" stroke-width="6" stroke-dasharray="7 5.57"/><circle cx="24" cy="24" r="12" fill="#ece2f8" stroke="#222" stroke-width="2"/><circle cx="24" cy="24" r="4" fill="#fff" stroke="#222" stroke-width="2"/></symbol>
+<symbol id="mag" viewBox="0 0 48 48"><path d="M29 29l14 14" stroke="#222" stroke-width="6" stroke-linecap="round"/><circle cx="19" cy="19" r="13" fill="#e8f2fd" stroke="#222" stroke-width="3"/></symbol>
+<symbol id="note" viewBox="0 0 48 48"><rect x="10" y="4" width="30" height="40" rx="3" fill="#4a7fd0" stroke="#222" stroke-width="2"/><rect x="17" y="12" width="17" height="9" fill="#fff"/><path d="M6 11h8M6 19h8M6 27h8M6 35h8" stroke="#222" stroke-width="2.5"/></symbol>
+<symbol id="pen" viewBox="0 0 48 48"><path d="M5 43l3-12L32 7l9 9-24 24z" fill="#f08aa8" stroke="#222" stroke-width="2" stroke-linejoin="round"/><path d="M5 43l3-12 9 9z" fill="#f6dcb0" stroke="#222" stroke-width="2"/></symbol>
+<symbol id="key" viewBox="0 0 48 48"><path d="M21 27L42 6M35 13l6 6M29 19l5 5" stroke="#b98a10" stroke-width="5" stroke-linecap="round"/><circle cx="14" cy="33" r="8" fill="none" stroke="#b98a10" stroke-width="5"/></symbol>
+<symbol id="parcel" viewBox="0 0 48 48"><path d="M5 15l19-9 19 9v20l-19 9-19-9z" fill="#d9a066" stroke="#222" stroke-width="2" stroke-linejoin="round"/><path d="M5 15l19 9 19-9M24 24v20" fill="none" stroke="#222" stroke-width="2"/></symbol>
+<symbol id="recipe" viewBox="0 0 48 48"><path d="M8 6h28v36H8z" fill="#fff" stroke="#222" stroke-width="2.5"/><path d="M13 6v36" stroke="#222" stroke-width="2"/><path d="M19 34v-8a5 5 0 0 1 1-10 6 6 0 0 1 10 0 5 5 0 0 1 1 10v8z" fill="#fff" stroke="#222" stroke-width="2"/></symbol>
+<symbol id="clip" viewBox="0 0 48 48"><rect x="8" y="7" width="32" height="38" rx="3" fill="#fff" stroke="#222" stroke-width="2.5"/><rect x="17" y="3" width="14" height="8" rx="2" fill="#4a7fd0" stroke="#222" stroke-width="2"/><path d="M13 19l3 3 4-5M13 28l3 3 4-5M13 37l3 3 4-5" fill="none" stroke="#156b2c" stroke-width="2.5"/><path d="M24 20h11M24 29h11M24 38h11" stroke="#222" stroke-width="2"/></symbol>
+<symbol id="clock" viewBox="0 0 48 48"><circle cx="11" cy="11" r="6" fill="#4a7fd0" stroke="#222" stroke-width="2"/><circle cx="37" cy="11" r="6" fill="#4a7fd0" stroke="#222" stroke-width="2"/><circle cx="24" cy="26" r="17" fill="#fff" stroke="#222" stroke-width="3"/><path d="M24 15v11l7 4" fill="none" stroke="#222" stroke-width="2.5"/></symbol>
+<symbol id="puz" viewBox="0 0 48 48"><g stroke="#222" stroke-width="2"><path d="M12 4h8a4 4 0 0 0 8 0h8v20H12z" fill="#2f6fd0"/><path d="M12 24h8a4 4 0 0 1 8 0h8v20H12v-6a4 4 0 0 1 0-8z" fill="#ffd23d"/></g></symbol>
+<symbol id="rocket" viewBox="0 0 48 48"><g stroke="#222" stroke-width="2" stroke-linejoin="round"><path d="M14 24l-9 3 6 5zM24 34l-3 9-5-6z" fill="#e2373d"/><path d="M12 29C16 15 27 5 43 5c0 16-10 27-24 31z" fill="#6f9be0"/><circle cx="29" cy="19" r="4.5" fill="#fff"/></g><path d="M12 36l-7 7" stroke="#f0a020" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="target" viewBox="0 0 48 48"><g fill="#fff" stroke="#0f2c84" stroke-width="4"><circle cx="22" cy="26" r="18"/><circle cx="22" cy="26" r="9"/></g><circle cx="22" cy="26" r="3" fill="#0f2c84"/><path d="M22 26L43 5" stroke="#0f2c84" stroke-width="3"/></symbol>
+<symbol id="books" viewBox="0 0 48 48"><g stroke="#222" stroke-width="2"><rect x="4" y="31" width="38" height="10" rx="2" fill="#6f9be0"/><rect x="8" y="20" width="34" height="11" rx="2" fill="#fff"/><rect x="6" y="10" width="32" height="10" rx="2" fill="#5bb56f"/></g></symbol>
+<symbol id="wrench" viewBox="0 0 48 48"><path d="M31 5a11 11 0 0 0-9 15L6 36a4 4 0 0 0 6 6l16-16a11 11 0 0 0 15-13l-7 6-7-7z" fill="#a9b9dc" stroke="#222" stroke-width="2" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<nav aria-label="シート一覧"><a href="#basics">基礎</a><a href="#lists">リスト</a><a href="#branch">分岐</a><a href="#loop">反復</a><a href="#patterns">定番の型</a><a href="#dicts">辞書</a><a href="#functions">関数</a><a href="#recursion">再帰</a></nav>
+
+<article class="sheet circled" id="basics">
+<header><svg class="ic"><use href="#py"/></svg><div><h2>Pythonの基礎</h2><p>第1章「データ（値）」の復習</p></div><svg class="ic"><use href="#laptop"/></svg></header>
+<div class="cols main"><div class="col"><section class="sec" style="--n:1"><h3><b>1</b><span>データと型</span></h3><div class="box "><ul><li>データには<mark>型</mark>がある</li><li>型によって、同じ演算子でも結果が変わる</li><li>型は<code>type()</code>で確認できる</li></ul></div><div class="scroll"><table class="bt"><tr><th>型</th><th>例</th><th>内容</th></tr><tr><td><code>int</code></td><td><code>25</code></td><td>整数</td></tr><tr><td><code>float</code></td><td><code>3.14</code></td><td>浮動小数点数（小数）</td></tr><tr><td><code>str</code></td><td><code>"Python"</code></td><td>文字列</td></tr><tr><td><code>bool</code></td><td><code>True</code>, <code>False</code></td><td>真偽（ブール型）</td></tr><tr><td><code>list</code></td><td><code>[1, 2, 3]</code></td><td>複数の値をまとめるコンテナ型</td></tr></table></div></section><section class="sec" style="--n:3"><h3><b>3</b><span>変数</span></h3><div class="box "><span class='bl'>変数：</span>値につけた<mark>名札</mark>。別の値につけ直せる。<ul><li><code>=</code>は「等しい」ではなく<mark>代入</mark></li><li><code>a += 1</code>は<code>a = a + 1</code>の省略形</li><li><code>a, b = b, a</code>で値を入れ替えられる</li><li>名前は、何を表すか分かるものにする</li></ul></div><div class="row wrap top"><pre class="grow">a = 1
+a = a + 1
+a += 1
+print(a)</pre><div class="box dash g out"><h4>出力</h4><pre class="n">3</pre></div></div></section><section class="sec" style="--n:5"><h3><b>5</b><span>f文字列</span></h3><div class="row wrap"><div class="grow"><ul><li>文字列の前に<code>f</code>をつける</li><li><code>{}</code>の中に変数や式を書く</li></ul></div><div class="cloud"><b>コツ</b><span><code>str()</code>でつなぐより読みやすい！</span></div></div><div class="row wrap top"><pre class="grow">name = "太郎"
+age = 20
+print(f"{name}は{age}歳です")</pre><div class="box dash g out"><h4>出力</h4><pre class="n">太郎は20歳です</pre></div></div></section></div><div class="col"><section class="sec" style="--n:2"><h3><b>2</b><span>数値の計算</span></h3><div class="scroll"><table class="bt"><tr><th>演算子</th><th>意味</th><th>例</th></tr><tr><td><code>+</code> <code>-</code> <code>*</code></td><td>足し算、引き算、掛け算</td><td><code>2 * 5</code> → <code>10</code></td></tr><tr><td><code>/</code></td><td>割り算（結果は<code>float</code>）</td><td><code>7 / 2</code> → <code>3.5</code></td></tr><tr><td><code>//</code></td><td>商（小さい方の整数に丸める）</td><td><code>7 // 3</code> → <code>2</code><br><code>-7 // 3</code> → <code>-3</code></td></tr><tr><td><code>%</code></td><td>割り算の余り</td><td><code>7 % 3</code> → <code>1</code></td></tr><tr><td><code>**</code></td><td>累乗</td><td><code>2 ** 10</code> → <code>1024</code></td></tr></table></div><div class="box dash"><code>int</code>と<code>float</code>を混ぜて計算すると<code>float</code>になる。<code>float</code>の計算では丸め誤差が生じることがある。</div></section><section class="sec" style="--n:4"><h3><b>4</b><span>文字列</span></h3><ul><li><code>"</code>か<code>'</code>で囲む</li><li><code>+</code>でつなぎ、<code>*</code>で繰り返す</li><li>文字列と数値は<code>+</code>でつなげないので、<code>str()</code>で変換する</li></ul><pre>"Py" + "thon"   → 'Python'
+"ab" * 3        → 'ababab'
+"年齢は" + str(20) → '年齢は20'
+int("5") + 1    → 6
+int(3.7)        → 3</pre></section><section class="sec" style="--n:6"><h3><b>6</b><span>エラーの読み方</span></h3><div class="box o"><ul><li>まず<mark>最後の行</mark>を読む</li><li>その上にある行番号で場所を探す</li></ul></div><div class="scroll"><table class="bt"><tr><th>エラー</th><th>原因</th></tr><tr><td><code>NameError</code></td><td>定義していない名前を使った</td></tr><tr><td><code>TypeError</code></td><td>型に合わない操作をした</td></tr><tr><td><code>SyntaxError</code></td><td>文法に合わない書き方をした</td></tr><tr><td><code>IndentationError</code></td><td>インデントがずれている</td></tr></table></div></section></div></div>
+<section class="quick"><h3><svg class="sm"><use href="#key"/></svg> 直前の総復習</h3><div class="cols three"><ul class="chk"><li>データには型がある</li><li><code>/</code>の結果は<code>float</code>、<code>//</code>は商、<code>%</code>は余り</li></ul><ul class="chk"><li><code>=</code>は代入</li><li><code>str()</code>、<code>int()</code>で型を変換する</li></ul><ul class="chk"><li>値の埋め込みにはf文字列</li><li>エラーは最後の行から読む</li></ul></div></section>
+<section class="quick try"><h3><svg class="sm"><use href="#pen"/></svg> 書いて確かめよう</h3><div class="cols three"><div class="q"><p>何が表示される？</p><pre>x = 17
+print(x // 5, x % 5)</pre><details><summary>答えを見る</summary><pre class="n">3 2</pre>17÷5は、商が3、余りが2です。</details></div><div class="q"><p>どんなエラーになる？</p><pre>print("合計は" + 100)</pre><details><summary>答えを見る</summary><code>TypeError</code>。文字列と整数は<code>+</code>でつなげません。<code>str(100)</code>にするか、f文字列を使います。</details></div><div class="q"><p><code>price = 1200</code>、<code>tax = 10</code>のとき、税込価格を整数で表示しよう。</p><details><summary>解答例を見る</summary><pre>price = 1200
+tax = 10
+print(int(price * (1 + tax / 100)))</pre><p class="gr">出力</p><pre class="n">1320</pre></details></div></div></section>
+</article>
+
+<article class="sheet" id="lists">
+<header><svg class="ic"><use href="#clip"/></svg><div><h2>リスト</h2><p>第1章「データ（値）」、第2章の復習</p></div><svg class="ic"><use href="#star"/></svg></header>
+<div class="cols main"><div class="col"><section class="sec" style="--n:1"><h3>1. <span>リストとは</span></h3><ul><li>複数の値を、<mark>順番をつけて</mark>まとめる</li><li><code>[ ]</code>で囲み、<code>,</code>で区切る</li><li>あとから追加、変更、削除できる</li><li><code>[]</code>は空リスト</li></ul></section><section class="sec" style="--n:3"><h3>3. <span>変更する操作</span></h3><div class="scroll"><table class="bt"><tr><th>書き方</th><th>働き</th></tr><tr><td><code>a[0] = 99</code></td><td>要素を置き換える</td></tr><tr><td><code>a.append(x)</code></td><td>末尾に追加する</td></tr><tr><td><code>a.insert(i, x)</code></td><td>位置<code>i</code>の直前に挿入する</td></tr><tr><td><code>a.pop()</code></td><td>末尾を取り除いて返す</td></tr><tr><td><code>a.pop(i)</code></td><td>位置<code>i</code>を取り除いて返す</td></tr><tr><td><code>a.sort()</code></td><td>小さい順に並べ替える</td></tr><tr><td><code>a.reverse()</code></td><td>逆順にする</td></tr></table></div></section><section class="sec" style="--n:5"><h3>5. <span>代入とコピーの違い</span></h3><div class="row wrap top"><pre class="grow">a = [1, 2, 3]
+b = a          # 同じリストを指す
+c = a.copy()   # 別のリストを作る
+b[0] = 99
+print(a)
+print(c)</pre><div class="box dash g out"><h4>出力</h4><pre class="n">[99, 2, 3]
+[1, 2, 3]</pre></div></div><div class="row wrap"><div class="grow"><ul><li><code>b = a</code>では、名札が2つになるだけ</li><li>別のリストにするなら<code>copy()</code></li></ul></div><div class="sticky"><h4 class="r">覚えておこう</h4>代入してもリストは増えない！</div></div></section><section class="sec" style="--n:7"><h3>7. <span>リスト内包表記</span></h3><div class="box g"><h4 class="">書式</h4>[ <span class="re">式</span> <code>for</code> <span class="re">変数</span> <code>in</code> <span class="bl">リストなど</span> <span class="or"><code>if</code> 条件</span> ]</div><pre>[i * i for i in range(5)]            → [0, 1, 4, 9, 16]
+[i for i in range(10) if i % 2 == 0] → [0, 2, 4, 6, 8]</pre></section></div><div class="col"><section class="sec" style="--n:2"><h3>2. <span>要素の取り出し</span></h3><table class="idx"><tr class="pos"><td>番号</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr class="neg"><td></td><td>-5</td><td>-4</td><td>-3</td><td>-2</td><td>-1</td></tr><tr class="cell"><th>リスト</th><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td></tr></table><pre>a = [10, 20, 30, 40, 50]
+a[0]   → 10
+a[-1]  → 50
+a[1:3] → [20, 30]
+a[:3]  → [10, 20, 30]
+a[2:]  → [30, 40, 50]
+a[::2] → [10, 30, 50]</pre><div class="box dash p"><code>a[start:end]</code>は<code>end</code>の<mark>直前まで</mark>。<code>a[::2]</code>は1つおき。</div></section><section class="sec" style="--n:4"><h3>4. <span>調べる・つなぐ</span></h3><pre>a = [3, 1, 4]
+len(a)  → 3
+sum(a)  → 8
+min(a)  → 1
+max(a)  → 4
+4 in a  → True
+a + [5] → [3, 1, 4, 5]
+[0] * 3 → [0, 0, 0]</pre></section><section class="sec" style="--n:6"><h3>6. <span>リストのリスト</span></h3><ul><li><code>matrix[行][列]</code>の順に指定する</li></ul><pre>matrix = [[1, 2], [3, 4]]
+matrix[1]    → [3, 4]
+matrix[1][0] → 3</pre></section><section class="sec" style="--n:8"><h3>8. <span>文字列もリストに似ている</span></h3><pre>s = "Python"
+len(s)    → 6
+s[0]      → 'P'
+s[1:4]    → 'yth'
+"th" in s → True</pre><div class="box dash o">ただし、<code>s[0] = "J"</code>のような書き換えはできない。</div></section></div></div>
+<section class="quick"><h3><svg class="sm"><use href="#key"/></svg> 直前の総復習</h3><div class="cols three"><ul class="chk"><li>インデックスは0から始まる</li><li><code>a[-1]</code>は最後の要素</li></ul><ul class="chk"><li>スライスは<code>end</code>を含まない</li><li>追加は<code>append</code>、削除は<code>pop</code></li></ul><ul class="chk"><li><code>b = a</code>ではコピーされない</li><li>文字列は一部を書き換えられない</li></ul></div></section>
+<section class="quick try"><h3><svg class="sm"><use href="#pen"/></svg> 書いて確かめよう</h3><div class="cols three"><div class="q"><p>何が表示される？</p><pre>x = [1, 2, 3]
+y = x
+y.append(4)
+print(len(x))</pre><details><summary>答えを見る</summary><pre class="n">4</pre><code>x</code>と<code>y</code>は同じリストを指しています。</details></div><div class="q"><p>何が表示される？</p><pre>data = [1, 2, 3, 4, 5]
+print(data[1:4])</pre><details><summary>答えを見る</summary><pre class="n">[2, 3, 4]</pre>インデックス1から、4の直前までです。</details></div><div class="q"><p><code>[5, 12, 3, 8, 15]</code>から10以上の数だけを集めたリストを作ろう。</p><details><summary>解答例を見る</summary><pre>numbers = [5, 12, 3, 8, 15]
+big = [n for n in numbers if n &gt;= 10]
+print(big)</pre><p class="gr">出力</p><pre class="n">[12, 15]</pre></details></div></div></section>
+</article>
+
+<article class="sheet" id="branch">
+<header><svg class="ic"><use href="#puz"/></svg><div><h2>条件分岐</h2><p>第1章「制御」の復習</p></div><svg class="ic"><use href="#bulb"/></svg></header>
+<div class="cols main"><div class="col"><section class="sec" style="--n:1"><h3>1. <span>3つの制御構造</span></h3><div class="flow"><div class="box g"><b>逐次</b><br>上から順に</div><span class="arr">＋</span><div class="box "><b>分岐</b><br>条件で分ける</div><span class="arr">＋</span><div class="box p"><b>反復</b><br>繰り返す</div></div><div class="box dash">この3つを組み合わせてプログラムを作る。</div></section><section class="sec" style="--n:3"><h3>3. <span>if / elif / else</span></h3><div class="row wrap top"><pre class="grow">n = 15
+if n % 15 == 0:
+    print("FizzBuzz")
+elif n % 3 == 0:
+    print("Fizz")
+elif n % 5 == 0:
+    print("Buzz")
+else:
+    print(n)</pre><div class="box dash g out"><h4>出力</h4><pre class="n">FizzBuzz</pre></div></div><ul><li>行末に<code>:</code>をつける</li><li>処理はスペース4個で<mark>インデント</mark>する</li></ul></section><section class="sec" style="--n:5"><h3>5. <span>条件の順番</span></h3><div class="row wrap"><div class="grow"><div class="box o"><ul><li>条件は<mark>上から順に</mark>調べる</li><li>最初に<code>True</code>になったブロックだけを実行する</li><li>残りの<code>elif</code>と<code>else</code>は調べない</li></ul></div></div><div class="sticky"><h4 class="r">注意</h4>当てはまる範囲が狭い条件を先に書く！</div></div></section></div><div class="col"><section class="sec" style="--n:2"><h3>2. <span>比較演算子</span></h3><div class="scroll"><table class="bt"><tr><th>演算子</th><th>意味</th></tr><tr><td><code>==</code></td><td>等しい</td></tr><tr><td><code>!=</code></td><td>等しくない</td></tr><tr><td><code>&lt;</code> <code>&gt;</code></td><td>より小さい、より大きい</td></tr><tr><td><code>&lt;=</code> <code>&gt;=</code></td><td>以下、以上</td></tr></table></div><div class="box dash">結果は<code>True</code>か<code>False</code>。<code>3 &lt;= n &lt;= 7</code>のように続けて書くこともできる。</div></section><section class="sec" style="--n:4"><h3>4. <span>論理演算子</span></h3><div class="scroll"><table class="bt"><tr><th>演算子</th><th><code>True</code>になるとき</th></tr><tr><td><code>A and B</code></td><td>両方が<code>True</code></td></tr><tr><td><code>A or B</code></td><td>少なくとも一方が<code>True</code></td></tr><tr><td><code>not A</code></td><td><code>A</code>が<code>False</code></td></tr></table></div></section><section class="sec" style="--n:6"><h3>6. <span>間違えやすいところ</span></h3><div class="box o"><ul class="star"><li><code>=</code>は代入、<code>==</code>は比較</li><li><code>:</code>のつけ忘れ</li><li>インデントのずれ</li><li>「以上」と「より大きい」の取り違え</li></ul></div></section></div></div>
+<section class="quick"><h3><svg class="sm"><use href="#key"/></svg> 直前の総復習</h3><div class="cols three"><ul class="chk"><li><code>if</code>、<code>elif</code>、<code>else</code>で分ける</li><li>行末に<code>:</code>、処理はインデント</li></ul><ul class="chk"><li>条件は上から順に調べる</li><li>等しいかは<code>==</code></li></ul><ul class="chk"><li><code>and</code>は両方、<code>or</code>は少なくとも一方</li><li>偶数は<code>n % 2 == 0</code></li></ul></div></section>
+<section class="quick try"><h3><svg class="sm"><use href="#pen"/></svg> 書いて確かめよう</h3><div class="cols three"><div class="q"><p>何が表示される？</p><pre>n = 42
+if n % 2 == 0:
+    print("偶数")
+elif n == 42:
+    print("究極の答え")</pre><details><summary>答えを見る</summary><pre class="n">偶数</pre>最初の条件が<code>True</code>なので、<code>elif</code>は調べません。</details></div><div class="q"><p>何が表示される？</p><pre>x = 8
+print(x &gt; 10 or x &lt; 5)</pre><details><summary>答えを見る</summary><pre class="n">False</pre>どちらの条件も<code>False</code>です。</details></div><div class="q"><p><code>year = 2024</code>がうるう年かどうかを表示しよう。</p><details><summary>解答例を見る</summary><pre>year = 2024
+if (year % 4 == 0 and year % 100 != 0) or year % 400 == 0:
+    print("うるう年")
+else:
+    print("平年")</pre><p class="gr">出力</p><pre class="n">うるう年</pre></details></div></div></section>
+</article>
+
+<article class="sheet" id="loop">
+<header><svg class="ic"><use href="#gear"/></svg><div><h2>反復（ループ）</h2><p>第1章「制御」の復習</p></div><svg class="ic"><use href="#clock"/></svg></header>
+<div class="cols main"><div class="col"><section class="sec" style="--n:1"><h3>1. <span>for文</span></h3><div class="row wrap top"><pre class="grow">for i in range(3):
+    print(i)</pre><div class="box dash g out"><h4>出力</h4><pre class="n">0
+1
+2</pre></div></div><div class="box dash"><code>range(3)</code>は0、1、2。<mark>3は含まない</mark>。</div></section><section class="sec" style="--n:3"><h3>3. <span>リストを順に取り出す</span></h3><div class="row wrap top"><pre class="grow">langs = ["Python", "Ruby"]
+for item in langs:
+    print(item)
+for i, item in enumerate(langs):
+    print(i, item)</pre><div class="box dash g out"><h4>出力</h4><pre class="n">Python
+Ruby
+0 Python
+1 Ruby</pre></div></div><ul><li><code>enumerate</code>はインデックスと値の組を返す</li></ul></section><section class="sec" style="--n:5"><h3>5. <span>break と continue</span></h3><div class="row wrap top"><pre class="grow">for i in range(5):
+    if i == 1:
+        continue
+    if i == 3:
+        break
+    print(i)</pre><div class="box dash g out"><h4>出力</h4><pre class="n">0
+2</pre></div></div><div class="scroll"><table class="bt"><tr><th>文</th><th>働き</th></tr><tr><td><code>continue</code></td><td>その回の残りを飛ばして次へ進む</td></tr><tr><td><code>break</code></td><td>繰り返しを終了する</td></tr></table></div></section><section class="sec" style="--n:7"><h3>7. <span>ループ変数の注意</span></h3><div class="box o"><ul class="star"><li>ループの後も、最後の値が残る</li><li>既存の変数と同じ名前を使うと、元の値が上書きされる</li><li>二重ループでは、外側と内側で名前を変える</li><li>使わないループ変数は<code>_</code>にする</li></ul></div></section></div><div class="col"><section class="sec" style="--n:2"><h3>2. <span>rangeの書き方</span></h3><pre>list(range(5))        → [0, 1, 2, 3, 4]
+list(range(1, 6))     → [1, 2, 3, 4, 5]
+list(range(0, 10, 3)) → [0, 3, 6, 9]
+list(range(3, 0, -1)) → [3, 2, 1]</pre><ul><li><code>range(開始, 終了, 増分)</code></li><li>終了値は含まれない</li></ul></section><section class="sec" style="--n:4"><h3>4. <span>while文</span></h3><div class="row wrap top"><pre class="grow">n = 3
+while n &gt; 0:
+    print(n)
+    n -= 1</pre><div class="box dash g out"><h4>出力</h4><pre class="n">3
+2
+1</pre></div></div><div class="row wrap"><div class="grow"><ul><li>条件が<code>True</code>の間、繰り返す</li><li>いつか終わるように値を更新する</li></ul></div><div class="sticky"><h4 class="r">注意</h4>更新を忘れると無限ループ！</div></div></section><section class="sec" style="--n:6"><h3>6. <span>二重ループ</span></h3><div class="row wrap top"><pre class="grow">for i in range(2):
+    for j in range(3):
+        print(f"{i}-{j}", end=" ")
+    print()</pre><div class="box dash g out"><h4>出力</h4><pre class="n">0-0 0-1 0-2 
+1-0 1-1 1-2</pre></div></div><ul><li>外側が1回進む間に、内側は最後まで回る</li><li><code>end=" "</code>で改行の代わりに空白を出力する</li><li><code>print()</code>だけなら改行</li></ul></section><section class="sec" style="--n:8"><h3>8. <span>for と while の使い分け</span></h3><div class="scroll"><table class="bt"><tr><th></th><th><code>for</code></th><th><code>while</code></th></tr><tr><td>向いている場面</td><td>回数や対象が決まっている</td><td>終了条件だけが決まっている</td></tr><tr><td>例</td><td>リストの全要素を調べる</td><td>合計が100を超えるまで足す</td></tr></table></div></section></div></div>
+<section class="quick"><h3><svg class="sm"><use href="#key"/></svg> 直前の総復習</h3><div class="cols three"><ul class="chk"><li><code>range(n)</code>は0から<code>n - 1</code>まで</li><li>番号も欲しいときは<code>enumerate</code></li></ul><ul class="chk"><li><code>while</code>は値の更新を忘れない</li><li><code>break</code>は終了、<code>continue</code>は次へ</li></ul><ul class="chk"><li>二重ループは変数名を変える</li><li>ループ変数は後にも残る</li></ul></div></section>
+<section class="quick try"><h3><svg class="sm"><use href="#pen"/></svg> 書いて確かめよう</h3><div class="cols three"><div class="q"><p>何が表示される？</p><pre>x = 0
+for i in range(5):
+    if i == 2:
+        continue
+    x += i
+print(x)</pre><details><summary>答えを見る</summary><pre class="n">8</pre>2だけを飛ばすので、0 + 1 + 3 + 4です。</details></div><div class="q"><p>何が表示される？</p><pre>total = 0
+i = 1
+while i &lt;= 4:
+    total += i
+    i += 2
+print(total)</pre><details><summary>答えを見る</summary><pre class="n">4</pre><code>i</code>は1、3と進み、5で終了します。</details></div><div class="q"><p>1から順に足し、合計が初めて100を超えたときの、最後に足した数と合計を表示しよう。</p><details><summary>解答例を見る</summary><pre>n = 0
+total = 0
+while total &lt;= 100:
+    n += 1
+    total += n
+print(n, total)</pre><p class="gr">出力</p><pre class="n">14 105</pre></details></div></div></section>
+</article>
+
+<article class="sheet" id="patterns">
+<header><svg class="ic"><use href="#wrench"/></svg><div><h2>定番の書き方</h2><p>第2章「演習問題」の復習</p></div><svg class="ic"><use href="#target"/></svg></header>
+<div class="cols main"><div class="col"><section class="sec" style="--n:1"><h3>1. <span>合計する</span></h3><div class="row wrap top"><pre class="grow">total = 0
+for n in [2, 4, 6]:
+    total += n
+print(total)</pre><div class="box dash g out"><h4>出力</h4><pre class="n">12</pre></div></div><div class="box dash">掛け算なら、<mark>1から始めて</mark><code>*=</code>を使う。</div></section><section class="sec" style="--n:3"><h3>3. <span>最大値を探す</span></h3><div class="row wrap top"><pre class="grow">numbers = [5, 2, 8, 1]
+max_num = numbers[0]
+for n in numbers:
+    if n &gt; max_num:
+        max_num = n
+print(max_num)</pre><div class="box dash g out"><h4>出力</h4><pre class="n">8</pre></div></div><div class="box dash">最初の値は0ではなく<mark>先頭の要素</mark>にする。負の数だけのリストでも正しく動く。</div></section><section class="sec" style="--n:5"><h3>5. <span>見つかったら止める</span></h3><div class="row wrap top"><pre class="grow">numbers = [10, 20, 30]
+result = -1
+for i in range(len(numbers)):
+    if numbers[i] == 20:
+        result = i
+        break
+print(result)</pre><div class="box dash g out"><h4>出力</h4><pre class="n">1</pre></div></div></section><section class="sec" style="--n:7"><h3>7. <span>すべてのペアを調べる</span></h3><div class="row wrap top"><pre class="grow">a = [1, 9, 3, 7]
+for i in range(len(a)):
+    for j in range(i + 1, len(a)):
+        if a[i] + a[j] == 10:
+            print(a[i], a[j])</pre><div class="box dash g out"><h4>出力</h4><pre class="n">1 9
+3 7</pre></div></div><div class="box dash"><code>j</code>を<code>i + 1</code>から始めると、同じペアを2回調べない。</div></section><section class="sec" style="--n:9"><h3>9. <span>乱数を使う</span></h3><pre>import random
+print(random.randint(1, 6))  # 1から6のどれか
+a = [1, 2, 3]
+random.shuffle(a)            # 順序を混ぜる</pre><div class="box dash o"><code>randint(1, 6)</code>は<mark>6も含む</mark>。<code>range</code>との違いに注意。</div></section></div><div class="col"><section class="sec" style="--n:2"><h3>2. <span>数える</span></h3><div class="row wrap top"><pre class="grow">count = 0
+for n in range(1, 11):
+    if n % 3 == 0:
+        count += 1
+print(count)</pre><div class="box dash g out"><h4>出力</h4><pre class="n">3</pre></div></div></section><section class="sec" style="--n:4"><h3>4. <span>条件に合うものを集める</span></h3><div class="row wrap top"><pre class="grow">evens = []
+for n in [1, 2, 3, 4]:
+    if n % 2 == 0:
+        evens.append(n)
+print(evens)</pre><div class="box dash g out"><h4>出力</h4><pre class="n">[2, 4]</pre></div></div></section><section class="sec" style="--n:6"><h3>6. <span>隣どうしを比べる</span></h3><div class="row wrap top"><pre class="grow">a = [3, 5, 1]
+for i in range(len(a) - 1):
+    print(a[i + 1] - a[i])</pre><div class="box dash g out"><h4>出力</h4><pre class="n">2
+-4</pre></div></div><div class="box dash"><code>a[i + 1]</code>を使うので、<code>len(a) - 1</code>で止める。</div></section><section class="sec" style="--n:8"><h3>8. <span>桁を1つずつ取り出す</span></h3><div class="row wrap top"><pre class="grow">num = 123
+while num &gt; 0:
+    print(num % 10)
+    num //= 10</pre><div class="box dash g out"><h4>出力</h4><pre class="n">3
+2
+1</pre></div></div><div class="box dash"><code>% 10</code>で一の位を取り出し、<code>// 10</code>で取り除く。</div></section><section class="sec" style="--n:10"><h3>10. <span>2次元リストの列を合計する</span></h3><div class="row wrap top"><pre class="grow">matrix = [[1, 2], [3, 4], [5, 6]]
+total = 0
+for row in matrix:
+    total += row[0]
+print(total)</pre><div class="box dash g out"><h4>出力</h4><pre class="n">9</pre></div></div></section></div></div>
+<section class="quick"><h3><svg class="sm"><use href="#key"/></svg> 直前の総復習</h3><div class="cols three"><ul class="chk"><li>合計は0、積は1から始める</li><li>最大値は先頭の要素から始める</li></ul><ul class="chk"><li>集めるときは空リストに<code>append</code></li><li>見つかったら<code>break</code></li></ul><ul class="chk"><li>隣との比較は<code>len(a) - 1</code>まで</li><li>ペアは<code>j</code>を<code>i + 1</code>から</li></ul></div></section>
+<section class="quick try"><h3><svg class="sm"><use href="#pen"/></svg> 書いて確かめよう</h3><div class="cols three"><div class="q"><p><code>[3, 7, 2, 9, 1]</code>の最大値と最小値の差を、ループで求めよう。</p><details><summary>解答例を見る</summary><pre>numbers = [3, 7, 2, 9, 1]
+max_num = numbers[0]
+min_num = numbers[0]
+for n in numbers:
+    if n &gt; max_num:
+        max_num = n
+    if n &lt; min_num:
+        min_num = n
+print(max_num - min_num)</pre><p class="gr">出力</p><pre class="n">8</pre></details></div><div class="q"><p><code>[1, 2, 2, 3, 3]</code>から重複を除いたリストを作ろう。</p><details><summary>解答例を見る</summary><pre>numbers = [1, 2, 2, 3, 3]
+unique = []
+for n in numbers:
+    if n not in unique:
+        unique.append(n)
+print(unique)</pre><p class="gr">出力</p><pre class="n">[1, 2, 3]</pre></details></div><div class="q"><p><code>num = 13</code>が素数かどうかを判定しよう（2以上の整数とする）。</p><details><summary>解答例を見る</summary><pre>num = 13
+is_prime = True
+for i in range(2, num):
+    if num % i == 0:
+        is_prime = False
+        break
+print(is_prime)</pre><p class="gr">出力</p><pre class="n">True</pre></details></div></div></section>
+</article>
+
+<article class="sheet" id="dicts">
+<header><svg class="ic"><use href="#note"/></svg><div><h2>辞書とタプル</h2><p>第2章「100の鍛」の復習</p></div><svg class="ic"><use href="#mag"/></svg></header>
+<div class="cols main"><div class="col"><section class="sec" style="--n:1"><h3>1. <span>辞書とは</span></h3><ul><li><mark>キーと値</mark>を対応させて保存する</li><li><code>{キー: 値}</code>で書く</li><li>空の辞書は<code>{}</code></li></ul><div class="box dash g"><h4 class="">身近な例</h4><ul><li>名前 → 点数</li><li>数値 → 出現回数</li></ul></div></section><section class="sec" style="--n:3"><h3>3. <span>キーがあるか調べる</span></h3><div class="row wrap top"><pre class="grow">scores = {"田中": 85}
+name = "高橋"
+if name in scores:
+    print(scores[name])
+else:
+    print("登録されていません")</pre><div class="box dash g out"><h4>出力</h4><pre class="n">登録されていません</pre></div></div></section><section class="sec" style="--n:5"><h3>5. <span>出現回数を数える</span></h3><div class="row wrap top"><pre class="grow">counts = {}
+for n in [4, 2, 2]:
+    if n in counts:
+        counts[n] += 1
+    else:
+        counts[n] = 1
+print(counts)</pre><div class="box dash g out"><h4>出力</h4><pre class="n">{4: 1, 2: 2}</pre></div></div></section><section class="sec" style="--n:7"><h3>7. <span>リストとの使い分け</span></h3><div class="scroll"><table class="vt"><tr><th></th><th>リスト</th><th>辞書</th></tr><tr><td>書き方</td><td><code>[ ]</code></td><td><code>{ }</code></td></tr><tr><td>値の指定</td><td>インデックス <code>a[0]</code></td><td>キー <code>d["田中"]</code></td></tr><tr><td>向いている場面</td><td>順番に並んだデータ</td><td>名前で引きたいデータ</td></tr></table></div></section></div><div class="col"><section class="sec" style="--n:2"><h3>2. <span>読み書き</span></h3><div class="row wrap top"><pre class="grow">scores = {"田中": 85}
+print(scores["田中"])
+scores["田中"] = 90  # 変更
+scores["鈴木"] = 78  # 追加
+print(scores)</pre><div class="box dash g out"><h4>出力</h4><pre class="n">85
+{'田中': 90, '鈴木': 78}</pre></div></div></section><section class="sec" style="--n:4"><h3>4. <span>順番に取り出す</span></h3><div class="row wrap top"><pre class="grow">scores = {"田中": 85, "佐藤": 92}
+for name, score in scores.items():
+    print(f"{name}: {score}点")</pre><div class="box dash g out"><h4>出力</h4><pre class="n">田中: 85点
+佐藤: 92点</pre></div></div><ul><li><code>items()</code>はキーと値を組にして取り出す</li></ul></section><section class="sec" style="--n:6"><h3>6. <span>タプル</span></h3><ul><li><code>(a, b)</code>のように、値を組にする型</li><li>まとめて変数に代入できる</li></ul><div class="row wrap top"><pre class="grow">pair = (3, 8)
+x, y = pair
+print(x + y)</pre><div class="box dash g out"><h4>出力</h4><pre class="n">11</pre></div></div></section><section class="sec" style="--n:8"><h3>8. <span>間違えやすいところ</span></h3><div class="box o"><ul class="star"><li><code>in</code>が調べるのは、値ではなくキー</li><li>数える前に、キーがあるかを確かめる</li></ul></div></section></div></div>
+<section class="quick"><h3><svg class="sm"><use href="#key"/></svg> 直前の総復習</h3><div class="cols three"><ul class="chk"><li>辞書は<code>{キー: 値}</code></li><li><code>d[キー] = 値</code>で追加と変更</li></ul><ul class="chk"><li><code>キー in 辞書</code>で確認</li><li><code>items()</code>で両方を取り出す</li></ul><ul class="chk"><li>出現回数は辞書で数える</li><li>タプルは値の組</li></ul></div></section>
+<section class="quick try"><h3><svg class="sm"><use href="#pen"/></svg> 書いて確かめよう</h3><div class="cols three"><div class="q"><p>何が表示される？</p><pre>d = {"a": 1}
+d["a"] = 5
+d["b"] = 2
+print(len(d))</pre><details><summary>答えを見る</summary><pre class="n">2</pre><code>"a"</code>は変更、<code>"b"</code>は追加なので、キーは2つです。</details></div><div class="q"><p>何が表示される？</p><pre>d = {"a": 1}
+print(1 in d)</pre><details><summary>答えを見る</summary><pre class="n">False</pre><code>in</code>が調べるのはキーです。<code>1</code>は値なので<code>False</code>になります。</details></div><div class="q"><p><code>"apple"</code>の各文字が何回現れるかを数えよう。</p><details><summary>解答例を見る</summary><pre>counts = {}
+for char in "apple":
+    if char in counts:
+        counts[char] += 1
+    else:
+        counts[char] = 1
+print(counts)</pre><p class="gr">出力</p><pre class="n">{'a': 1, 'p': 2, 'l': 1, 'e': 1}</pre></details></div></div></section>
+</article>
+
+<article class="sheet" id="functions">
+<header><svg class="ic"><use href="#recipe"/></svg><div><h2>関数</h2><p>第3章「関数」の復習</p></div><svg class="ic"><use href="#parcel"/></svg></header>
+<div class="cols main"><div class="col"><section class="sec" style="--n:1"><h3>1. <span>関数とは</span></h3><ul><li>特定の処理をまとめて<mark>名前</mark>をつけたもの</li><li>必要なときに何度でも呼び出せる</li></ul><div class="box dash g"><h4 class="">たとえ</h4>レシピのように、材料（引数）を渡すと、決まった手順で処理して結果を返す。</div></section><section class="sec" style="--n:3"><h3>3. <span>用語の整理</span></h3><div class="scroll"><table class="bt"><tr><th>用語</th><th>意味</th><th><code>add</code>の例</th></tr><tr><td>仮引数</td><td>値を受け取る変数</td><td><code>a</code>, <code>b</code></td></tr><tr><td>実引数</td><td>呼び出すときに渡す値</td><td><code>1</code>, <code>2</code></td></tr><tr><td>返り値</td><td>関数が返す結果</td><td><code>3</code></td></tr></table></div></section><section class="sec" style="--n:5"><h3>5. <span>スコープ</span></h3><pre>def add(a, b):
+    c = a + b
+    return c
+
+print(add(1, 2))
+print(c)  # NameError</pre><div class="row wrap"><div class="grow"><ul><li>関数の中で作った変数は、<mark>外から見えない</mark></li><li>結果は<code>return</code>で返し、変数で受け取る</li></ul></div><div class="cloud"><b>コツ</b><span>外で使う値は<code>return</code>！</span></div></div></section></div><div class="col"><section class="sec" style="--n:2"><h3>2. <span>定義と呼び出し</span></h3><div class="row wrap top"><pre class="grow">def add(a, b):
+    c = a + b
+    return c
+
+print(add(1, 2))</pre><div class="box dash g out"><h4>出力</h4><pre class="n">3</pre></div></div><ul><li><code>def</code>で定義し、行末に<code>:</code>をつける</li><li>定義しただけでは実行されない</li></ul></section><section class="sec" style="--n:4"><h3>4. <span>return と print</span></h3><div class="scroll"><table class="vt"><tr><th></th><th><code>return</code></th><th><code>print</code></th></tr><tr><td>働き</td><td>呼び出し元に値を返す</td><td>画面に表示する</td></tr><tr><td>結果を計算に使う</td><td>使える</td><td>使えない（返り値は<code>None</code>）</td></tr></table></div></section><section class="sec" style="--n:6"><h3>6. <span>真偽を返す関数</span></h3><div class="row wrap top"><pre class="grow">def is_even(n):
+    return n % 2 == 0
+
+print(is_even(4))
+print(is_even(7))</pre><div class="box dash g out"><h4>出力</h4><pre class="n">True
+False</pre></div></div><div class="box dash">比較の結果をそのまま返せるので、<code>if</code>文はいらない。</div></section></div></div>
+<section class="quick"><h3><svg class="sm"><use href="#key"/></svg> 直前の総復習</h3><div class="cols three"><ul class="chk"><li><code>def 名前(引数):</code>で定義する</li><li>呼び出したときに実行される</li></ul><ul class="chk"><li><code>return</code>で値を返す</li><li><code>print</code>は表示するだけ</li></ul><ul class="chk"><li>関数内の変数は外で使えない</li><li>内側の関数から先に実行される</li></ul></div></section>
+<section class="quick try"><h3><svg class="sm"><use href="#pen"/></svg> 書いて確かめよう</h3><div class="cols three"><div class="q"><p>何が表示される？</p><pre>def double(n):
+    print(n * 2)
+
+x = double(3)
+print(x)</pre><details><summary>答えを見る</summary><pre class="n">6
+None</pre><code>return</code>がないので、返り値は<code>None</code>です。</details></div><div class="q"><p>名前を受け取り、挨拶文を返す関数<code>greet</code>を作ろう。</p><details><summary>解答例を見る</summary><pre>def greet(name):
+    return f"こんにちは、{name}さん！"
+
+print(greet("太郎"))</pre><p class="gr">出力</p><pre class="n">こんにちは、太郎さん！</pre></details></div><div class="q"><p>リストの最大値を返す関数<code>max_value</code>を、<code>max</code>を使わずに作ろう。</p><details><summary>解答例を見る</summary><pre>def max_value(numbers):
+    max_num = numbers[0]
+    for n in numbers:
+        if n &gt; max_num:
+            max_num = n
+    return max_num
+
+print(max_value([8, 5, 10, 3]))</pre><p class="gr">出力</p><pre class="n">10</pre></details></div></div></section>
+</article>
+
+<article class="sheet" id="recursion">
+<header><svg class="ic"><use href="#rocket"/></svg><div><h2>再帰関数</h2><p>第3章「再帰関数」の復習</p></div><svg class="ic"><use href="#books"/></svg></header>
+<div class="cols main"><div class="col"><section class="sec" style="--n:1"><h3>1. <span>再帰関数とは</span></h3><ul><li>関数の中で<mark>自分自身を呼び出す</mark>関数</li></ul><div class="row wrap top"><pre class="grow">def countdown(n):
+    print(n)
+    if n == 0:
+        return
+    countdown(n - 1)
+
+countdown(2)</pre><div class="box dash g out"><h4>出力</h4><pre class="n">2
+1
+0</pre></div></div></section><section class="sec" style="--n:3"><h3>3. <span>値が戻る流れ</span></h3><div class="row wrap top"><pre class="grow">def sum_to(n):
+    if n == 0:
+        return 0
+    return n + sum_to(n - 1)
+
+print(sum_to(3))</pre><div class="box dash g out"><h4>出力</h4><pre class="n">6</pre></div></div><div class="box dash g"><pre class="n">sum_to(3) = 3 + sum_to(2)
+          = 3 + (2 + sum_to(1))
+          = 3 + (2 + (1 + sum_to(0)))
+          = 3 + (2 + (1 + 0))
+          = 6</pre></div></section><section class="sec" style="--n:5"><h3>5. <span>問題の小さくし方</span></h3><div class="scroll"><table class="bt tight"><tr><th>問題</th><th>終了条件</th><th>小さくする方法</th></tr><tr><td>階乗</td><td><code>n</code>が0か1</td><td><code>n * factorial(n - 1)</code></td></tr><tr><td>リストの合計</td><td>空リスト</td><td><code>lst[0] + list_sum(lst[1:])</code></td></tr><tr><td>各桁の和</td><td>1桁</td><td><code>n % 10 + digit_sum(n // 10)</code></td></tr><tr><td>逆順</td><td>1文字以下</td><td><code>s[-1] + reverse_string(s[:-1])</code></td></tr><tr><td>最大公約数</td><td><code>b</code>が0</td><td><code>gcd(b, a % b)</code></td></tr></table></div></section></div><div class="col"><section class="sec" style="--n:2"><h3>2. <span>必要な2つのもの</span></h3><div class="box p"><ol><li><mark>終了条件</mark>：自分を呼ばずに終わる場合</li><li><mark>終了条件に近づく呼び出し</mark>：<code>n - 1</code>など</li></ol></div><div class="row wrap"><div class="grow">どちらかが欠けると、呼び出しが終わらない。</div><div class="sticky"><h4 class="r">書く順番</h4>まず終了条件から！</div></div></section><section class="sec" style="--n:4"><h3>4. <span>定義をそのまま書く</span></h3><div class="row wrap top"><pre class="grow">def fib(n):
+    if n == 0:
+        return 0
+    elif n == 1:
+        return 1
+    return fib(n - 1) + fib(n - 2)
+
+fibs = [fib(i) for i in range(8)]
+print(fibs)</pre><div class="box dash g out"><h4>出力</h4><pre class="n">[0, 1, 1, 2, 3, 5, 8, 13]</pre></div></div><div class="box dash">フィボナッチ数列の定義 F(n) = F(n-1) + F(n-2) と同じ形になる。</div></section><section class="sec" style="--n:6"><h3>6. <span>間違えやすいところ</span></h3><div class="box o"><ul class="star"><li>終了条件を書き忘れる</li><li>引数が小さくなっていない</li><li><code>return</code>を忘れ、結果が<code>None</code>になる</li></ul></div></section></div></div>
+<section class="quick"><h3><svg class="sm"><use href="#key"/></svg> 直前の総復習</h3><div class="cols three"><ul class="chk"><li>自分自身を呼び出す関数</li><li>終了条件を必ず書く</li></ul><ul class="chk"><li>呼ぶたびに終了条件へ近づける</li><li>結果は<code>return</code>で返す</li></ul><ul class="chk"><li>値は内側から順に戻る</li><li>迷ったら紙に書いて追う</li></ul></div></section>
+<section class="quick try"><h3><svg class="sm"><use href="#pen"/></svg> 書いて確かめよう</h3><div class="cols three"><div class="q"><p>何が表示される？</p><pre>def f(n):
+    if n == 0:
+        return ""
+    return str(n) + f(n - 1)
+
+print(f(3))</pre><details><summary>答えを見る</summary><pre class="n">321</pre>3、2、1の順につながり、最後に空文字列が加わります。</details></div><div class="q"><p><code>x</code>の<code>n</code>乗を求める再帰関数<code>power</code>を作ろう（<code>n</code>は0以上の整数）。</p><details><summary>解答例を見る</summary><pre>def power(x, n):
+    if n == 0:
+        return 1
+    return x * power(x, n - 1)
+
+print(power(2, 5))</pre><p class="gr">出力</p><pre class="n">32</pre></details></div><div class="q"><p>回文かどうかを判定する再帰関数<code>is_palindrome</code>を作ろう。</p><details><summary>解答例を見る</summary><pre>def is_palindrome(s):
+    if len(s) &lt;= 1:
+        return True
+    if s[0] != s[-1]:
+        return False
+    return is_palindrome(s[1:-1])
+
+print(is_palindrome("しんぶんし"))</pre><p class="gr">出力</p><pre class="n">True</pre></details></div></div></section>
+</article>
+
+<script>
+const TOKEN=/("""[\s\S]*?"""|f?"[^"\n]*"|f?'[^'\n]*')|(#.*)|\b(import|from|as|def|return|for|in|if|elif|else|while|break|continue|and|or|not|class|lambda|del|print|True|False|None|pip install|pip list)\b/g;
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+document.querySelectorAll("pre,code").forEach(el=>{
+  el.innerHTML=esc(el.textContent).replace(TOKEN,(m,s,c)=>`<span class="${s?"st":c?"cm":"kw"}">${m}</span>`);
+});
+</script>
+</body>
+</html>

@@ -109,6 +109,12 @@ def clean_article(html: str, prefix: str) -> BeautifulSoup | None:
         else:
             # サイト内の絶対パスは EPUB 内で解決できないのでリンクを外す
             link.unwrap()
+    # 総復習のシートは1ページに1枚だけ載せる。題名は画像の中にあるので、
+    # 直前の見出しを残すと見出しだけのページができてしまう
+    for sheet in article.select("div.review-sheet"):
+        heading = sheet.find_previous("h2")
+        if heading is not None:
+            heading.decompose()
     # 画像を実ファイルに解決する（pandoc に埋め込ませる）
     for img in article.find_all("img"):
         src = img.get("src", "")

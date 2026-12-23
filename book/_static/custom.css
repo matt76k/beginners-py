@@ -16,6 +16,10 @@ body {
   font-family: 'Hiragino Maru Gothic ProN', 'BIZ UDPGothic', 'BIZ UDGothic', sans-serif;
 }
 
+.review-sheet img {
+  width: 100%;
+}
+
 /* 配色は表紙に合わせる（EPUB の src/epub.css と同じ色）。
    ダークモードはテーマの既定色のまま使う。 */
 html.light {
