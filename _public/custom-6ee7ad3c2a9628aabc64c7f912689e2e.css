@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&display=swap');
+
+body {
+  font-family: 'BIZ UDGothic', 'Noto Sans JP', sans-serif;
+}
+
+.myst-fm-downloads-dropdown {
+  display: none;
+}
+
+.article h1,
+.article h2,
+.article h3,
+.myst-exercise-title,
+.myst-dropdown-header-title {
+  font-family: 'Hiragino Maru Gothic ProN', 'BIZ UDPGothic', 'BIZ UDGothic', sans-serif;
+}
+
+.review-sheet img {
+  width: 100%;
+}
+
+/* 配色は表紙に合わせる（EPUB の src/epub.css と同じ色）。
+   ダークモードはテーマの既定色のまま使う。 */
+html.light {
+  --myst-color-text: #43301f;
+  --myst-color-prose-body: #33291f;
+  --myst-color-text-secondary: #6b5443;
+  --myst-color-text-tertiary: #766a5c;
+  --myst-color-bg-secondary: #fffaee;
+  --myst-color-surface: #fdf1cd;
+  --myst-color-surface-hover: #f9e6ae;
+  --myst-color-border: #ead9b8;
+  --myst-color-border-strong: #d3c3a8;
+  --myst-color-link: #2f6196;
+  --myst-color-link-hover: #54733a;
+  --myst-color-link-underline: #7fb0c8;
+  --myst-color-primary: #2f6196;
+  --myst-color-primary-hover: #54733a;
+  --myst-color-code: #5b3a26;
+  --myst-color-active: #54733a;
+  --myst-color-active-bg: #e7efda;
+  --myst-color-active-surface: #e7efda;
+  --myst-color-accent-text: #5b3a26;
+  --myst-color-accent-surface: #e7efda;
+  --myst-color-accent-surface-text: #43301f;
+  --myst-color-accent-surface-border: #a9c088;
+  --myst-color-info: #7fb0c8;
+  --myst-color-info-bg: #e6f1f6;
+  --myst-color-info-text: #2f6196;
+}
+
+html.light .myst-top-nav {
+  background: #fffaee;
+  border-bottom: 3px dotted #e59a88;
+  box-shadow: none;
+}
+
+html.light .article h1,
+html.light .article h2 {
+  color: #5b3a26;
+}
+
+html.light .article h1 {
+  padding-bottom: 0.4em;
+  border-bottom: 4px dotted #e59a88;
+}
+
+html.light .article h2 {
+  padding: 0.1em 0 0.1em 0.5em;
+  border-left: 6px solid #8fae6b;
+  border-bottom: 2px dashed #c9d9b4;
+}
+
+html.light .article h3 {
+  color: #54733a;
+}
+
+html.light .article strong {
+  color: #a8452f;
+}
+
+html.light .article :is(p, li, td, th) > code {
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+  background: #f6eddc;
+}
+
+html.light .article th {
+  background: #e7efda;
+}
+
+html.light .article .myst-code {
+  border: 1px solid #ead9b8;
+  border-left: 5px solid #f0c95a;
+  border-radius: 8px;
+  background: #fffaee;
+  box-shadow: none;
+}
+
+html.light .myst-exercise {
+  border: 2px solid #a9cbdc;
+  border-radius: 14px;
+  background: #e6f1f6;
+  box-shadow: none;
+}
+
+html.light .myst-exercise-header {
+  border: 0;
+}
+
+html.light .myst-exercise-title {
+  color: #2f6196;
+  font-weight: bold;
+}
+
+html.light .myst-dropdown {
+  border: 2px dashed #a9c088;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: none;
+}
+
+html.light .myst-dropdown-header {
+  background: #e7efda;
+}
+
+html.light .article figure.epigraph {
+  padding: 0.8em 1em;
+  border: 2px dashed #e59a88;
+  border-radius: 14px;
+}
+
+html.light .hljs { color: #43301f; }
+html.light :is(.hljs-keyword, .hljs-literal) { color: #2f6196; font-weight: bold; }
+html.light :is(.hljs-built_in, .hljs-title, .hljs-params) { color: #4d6c33; }
+html.light .hljs-string { color: #a8452f; }
+html.light .hljs-subst { color: #7d5a10; }
+html.light .hljs-number { color: #8a5210; }
+html.light .hljs-comment { color: #766a5c; }
