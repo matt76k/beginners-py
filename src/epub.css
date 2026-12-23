@@ -1,3 +1,8 @@
+/* 配色は表紙（book/cover.png）に合わせる
+   茶 #5b3a26: 題字 / 緑 #54733a: ヘビ / 青 #2f6196: ヘビの本
+   空 #e6f1f6: 空 / 生成り #fffaee: 雲 / 珊瑚 #e59a88: ほお / 黄 #f0c95a: 星
+   背景色を付ける箱には文字色も指定する（リーダーの配色と混ざって読めなくなるのを防ぐ） */
+
 body {
   line-height: 1.8;
   font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
@@ -7,13 +12,43 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+  font-family: "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Yu Gothic", "Noto Sans JP", sans-serif;
   line-height: 1.5;
+  color: #5b3a26;
   page-break-after: avoid;
 }
 
 h1 {
   page-break-before: always;
+  text-align: center;
+  margin: 1em 0 1.5em;
+  padding-bottom: 0.5em;
+  border-bottom: 4px dotted #e59a88;
+}
+
+h2 {
+  margin-top: 2em;
+  padding: 0.1em 0 0.1em 0.6em;
+  border-left: 6px solid #8fae6b;
+  border-bottom: 2px dashed #c9d9b4;
+}
+
+h3 {
+  color: #54733a;
+}
+
+/* 節番号と見出しの間 */
+h2 .mr-3,
+h3 .mr-3 {
+  margin-right: 0.5em;
+}
+
+a {
+  color: #2f6196;
+}
+
+strong {
+  color: #a8452f;
 }
 
 pre {
@@ -21,14 +56,80 @@ pre {
   line-height: 1.5;
   white-space: pre-wrap;
   word-wrap: break-word;
-  border-left: 3px solid #ccc;
-  padding: 0.5em 0.8em;
-  background: #f7f7f7;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
 }
 
 code {
   font-family: "SF Mono", Menlo, Consolas, monospace;
   font-size: 0.9em;
+}
+
+p code,
+li code,
+td code {
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+  background: #f6eddc;
+  color: #5b3a26;
+}
+
+.myst-code-body {
+  margin: 1em 0;
+  padding: 0.6em 0.9em;
+  border: 1px solid #ead9b8;
+  border-left: 5px solid #f0c95a;
+  border-radius: 8px;
+  background: #fffaee;
+  color: #43301f;
+}
+
+.myst-code-body pre {
+  margin: 0;
+}
+
+/* 問題 */
+.myst-exercise {
+  margin: 2.5em 0 1em;
+  padding: 0.8em 1em;
+  border: 2px solid #a9cbdc;
+  border-radius: 14px;
+  background: #e6f1f6;
+  color: #33291f;
+}
+
+.myst-exercise-title a {
+  font-family: "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Yu Gothic", sans-serif;
+  font-weight: bold;
+  color: #2f6196;
+  text-decoration: none;
+}
+
+/* 解答（表紙の雲の縫い目に合わせた破線） */
+.myst-dropdown-header-title {
+  display: inline-block;
+  padding: 0.1em 1em;
+  border-radius: 1em;
+  background: #54733a;
+  color: #fff;
+  font-family: "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Yu Gothic", sans-serif;
+  font-size: 0.85em;
+  font-weight: bold;
+}
+
+.myst-dropdown-body {
+  margin-bottom: 1.5em;
+  padding: 0.2em 1em;
+  border: 2px dashed #a9c088;
+  border-radius: 14px;
+}
+
+.epigraph {
+  padding: 0.8em 1em;
+  border: 2px dashed #e59a88;
+  border-radius: 14px;
 }
 
 figure {
@@ -55,8 +156,13 @@ table {
 
 th,
 td {
-  border: 1px solid #bbb;
+  border: 1px solid #c9d9b4;
   padding: 0.3em 0.6em;
+}
+
+th {
+  background: #e7efda;
+  color: #43301f;
 }
 
 .math.display,
@@ -65,10 +171,27 @@ div.math {
   text-align: center;
 }
 
-aside {
-  border: 1px solid #ddd;
-  border-left: 4px solid #4a86c8;
-  padding: 0.6em 1em;
-  margin: 1em 0;
-  background: #f6f9fc;
+/* コードの色分け（pandoc の既定色を上書き） */
+code span.kw,
+code span.cf,
+code span.im { color: #2f6196; font-weight: bold; }
+code span.bu { color: #4d6c33; }
+code span.st,
+code span.ss,
+code span.ch { color: #a8452f; }
+code span.sc { color: #7d5a10; }
+code span.dv,
+code span.fl,
+code span.va { color: #8a5210; }
+code span.op { color: #6b5443; }
+code span.co { color: #766a5c; font-style: normal; }
+code span.er { color: inherit; font-weight: normal; }
+
+/* 夜間表示。箱の中は明るいままなので、地の文に直接乗る色だけを明るくする */
+@media (prefers-color-scheme: dark) {
+  h1, h2 { color: #ecd3b4; }
+  h3 { color: #b5cf95; }
+  a { color: #9cc4e4; }
+  strong { color: #f0ad9c; }
+  .myst-exercise strong { color: #a8452f; }
 }
